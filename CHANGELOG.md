@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Robots that dry the dust bag no longer get a false "Dust bag drying at 0%" care alert with a
+  reset button that fails. The drying countdown is no longer treated as a part, and its sensor
+  no longer hides the other parts on robots without percentage sensors
+  ([#13](https://github.com/The-Croz/dreame-vacuum-panel-card/issues/13)).
+
 ## 0.4.0
 
 - **Map zoom.** Pinch with two fingers to zoom and move the map, on every layout. With a
