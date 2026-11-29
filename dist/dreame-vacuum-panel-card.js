@@ -65,6 +65,8 @@
   };
   // Parts whose counter is named without the "_dirty" suffix (reset_sensor, reset_wheel, ...).
   const RESET_NAME = { sensor_dirty: 'sensor', wheel_dirty: 'wheel', fluffing_roller_dirty: 'fluffing_roller', roller_mop_filter_dirty: 'roller_mop_filter', water_outlet_filter_dirty: 'water_outlet_filter' };
+  // A part's remaining-life key. Time counterparts and drying countdowns also end in _left.
+  const isPartLeft = (k) => k.endsWith('_left') && !k.endsWith('_time_left') && !k.endsWith('drying_left');
   // Per-room setting keys, labelled from the key itself (see _roomSettings).
   const ROOM_KEYS = ['cleaning_mode', 'suction_level', 'wetness_level', 'mop_pad_humidity', 'water_volume', 'cleaning_route', 'cleaning_times', 'order', 'floor_material', 'floor_material_direction', 'name', 'visibility'];
   // Settings whose entity name repeats its section title ("DND start" under Do not disturb).
@@ -817,9 +819,9 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       // The integration reports some parts as attributes even on models without them (an L20 Ultra
       // lists silver_ion_left but has no silver-ion module). It only creates a sensor for parts the
       // robot has, so when this robot has part sensors, list only the parts that have one.
-      const hasSensors = Object.keys(this._map || {}).some((k) => /^sensor\.(?!drying_).+(?<!_time)_left$/.test(k));
+      const hasSensors = Object.keys(this._map || {}).some((k) => k.startsWith('sensor.') && isPartLeft(k));
       for (const [k, v] of Object.entries(a)) {
-        if (!k.endsWith('_left') || k.endsWith('_time_left') || k === 'drying_left') continue;
+        if (!isPartLeft(k)) continue;
         const key = k.slice(0, -5);
         if (hasSensors && !this._id('sensor', k)) continue;
         const p = num(v);
