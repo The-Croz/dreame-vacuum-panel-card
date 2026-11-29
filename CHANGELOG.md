@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
 - Robots that dry the dust bag no longer get a false "Dust bag drying at 0%" care alert with a
   reset button that fails. The drying countdown is no longer treated as a part, and its sensor
