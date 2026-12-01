@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Cleaned areas map in History.** When the integration has a second map of a run showing what
+  was and wasn't cleaned, a thumbnail of it appears in the corner of the history map. Tap it to
+  see it full size ([#15](https://github.com/The-Croz/dreame-vacuum-panel-card/issues/15)).
+
 ## 0.4.1
 
 - Robots that dry the dust bag no longer get a false "Dust bag drying at 0%" care alert with a

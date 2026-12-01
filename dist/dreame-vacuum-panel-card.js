@@ -219,6 +219,7 @@
       // History
       'No cleaning history reported yet.': 'Aucun historique de nettoyage pour l’instant.', '{n} recent run': '{n} nettoyage récent', '{n} recent runs': '{n} nettoyages récents',
       'Map of the {title} run': 'Carte du nettoyage {title}', 'Obstacle photos': 'Photos d’obstacles',
+      'Show cleaned areas': 'Voir les zones nettoyées', 'Close cleaned areas map': 'Fermer la carte des zones nettoyées',
       // Remote
       'Remote control': 'Télécommande', 'Press and hold to drive. Obstacle sensors stay on.': 'Maintenez appuyé pour piloter. Les capteurs d’obstacles restent actifs.',
       'Direction pad': 'Croix directionnelle', 'Forward': 'Avancer', 'Backward': 'Reculer', 'Turn left': 'Tourner à gauche', 'Turn right': 'Tourner à droite',
@@ -445,6 +446,11 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .hitem.on{background:var(--dv-tint)}
 .himg{background:var(--dv-mapbg);border-radius:var(--dv-r-md);position:relative;overflow:hidden;min-height:260px}
 .himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cmap{position:absolute;right:10px;bottom:10px;width:clamp(88px,26%,160px);aspect-ratio:1;padding:0;border:1px solid var(--dv-div);border-radius:var(--dv-r-md);background:var(--dv-bg);box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden;cursor:zoom-in}
+.himg .cmap img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.cmap-full{position:absolute;inset:0;z-index:21;width:100%;height:100%;border:0;margin:0;padding:12px;background:var(--dv-bg);cursor:zoom-out}
+.cmap-full img{display:block;width:100%;height:100%;object-fit:contain}
+.cmap-full .fab{position:absolute;top:12px;right:12px}
 .obs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .obs figure{margin:0;display:flex;flex-direction:column;gap:6px;font-size:12px}
 .obs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--dv-r-md);background:var(--dv-bg2)}
@@ -530,6 +536,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       this._pts = new Map();             // pointers down on the map, for pinch zoom
       this._w = 0;
       this._snooze = this._loadSnooze();
+      this._cleanMaps = {}; // history run -> true | false | 'checking' | 'failed'
       this._onClick = this._onClick.bind(this);
       this._onChange = this._onChange.bind(this);
       this._onDown = this._onDown.bind(this);
@@ -1609,6 +1616,12 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     _pop() {
       const p = this._ui.pop;
       if (!p) return '';
+      if (p === 'cleanmap') {
+        const sel = this._historySel(this._historyItems());
+        const clean = sel && this._cleanMapUrl(sel.url);
+        if (!clean) return '';
+        return `<button class="cmap-full" data-a="closepop" aria-label="${this._t('Close cleaned areas map')}"><img src="${esc(this._hass.hassUrl ? this._hass.hassUrl(clean) : clean)}" alt=""><span class="fab">${ic('mdi:close')}</span></button>`;
+      }
       if (p === 'menu') {
         return `<button class="scrim" data-a="closepop" aria-label="${this._t('Close menu')}"></button>
           <div class="popover menu" role="menu" style="top:70px">${this._views().filter(([id]) => id !== 'clean').map(([id, l, i]) => `<button role="menuitem" data-a="view" data-v="${id}">${ic(i)}${l}${id === 'care' && this._notes().length ? `<span class="badge" style="position:static;margin-left:auto">${this._notes().length}</span>` : ''}</button>`).join('')}</div>`;
@@ -1908,9 +1921,34 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       });
     }
 
+    _historySel(items) { return items[this._ui.hist] || items[0]; }
+
+    /** Address of a run's second (cleaned / not cleaned) map, or null if it has none or that isn't
+        known yet. No attribute says which runs have one, and asked for a missing one the integration
+        sends the normal map back, so each run is checked once, the first time it is shown. */
+    _cleanMapUrl(url) {
+      const run = url.replace(/([?&])token=[^&]*&?/, '$1'); // the camera token rotates; the run doesn't
+      if (!(run in this._cleanMaps)) this._checkCleanMap(run, url);
+      return this._cleanMaps[run] === true ? `${url}&cleaning=1` : null;
+    }
+
+    async _checkCleanMap(run, url) {
+      this._cleanMaps[run] = 'checking';
+      try {
+        const data = `${url}&data=1`;
+        const res = await fetch(this._hass.hassUrl ? this._hass.hassUrl(data) : data);
+        if (!res.ok) throw new Error(res.status);
+        const d = await res.json();
+        this._cleanMaps[run] = Boolean(d.cleaning_map_data && (d.has_cleaned_area || d.has_dirty_area));
+        this._schedule();
+      } catch (e) {
+        this._cleanMaps[run] = 'failed'; // tried again the next time a run is picked
+      }
+    }
+
     _historyView() {
       const items = this._historyItems();
-      const sel = items[this._ui.hist] || items[0];
+      const sel = this._historySel(items);
       const obs = Object.entries(this._cam?.attributes?.obstacle_picture || {});
       const url = (u) => (this._hass.hassUrl ? this._hass.hassUrl(u) : u);
       if (!items.length) return `${this._viewHead(this._t('History'))}<section class="panel pad muted">${this._t('No cleaning history reported yet.')}</section>`;
@@ -1922,11 +1960,13 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
           <span class="grow"><span style="display:block;font-size:14px;font-weight:500">${esc(it.title)}</span><span class="xs muted">${esc(it.when)}</span></span>
           <span class="xs" style="color:${ok ? 'var(--dv-text2)' : 'var(--dv-warnt)'}">${esc(it.status)}</span></button>`;
       }).join('');
+      const clean = this._cleanMapUrl(sel.url);
+      const thumb = clean ? `<button class="cmap" data-a="pop" data-v="cleanmap" aria-label="${this._t('Show cleaned areas')}" title="${this._t('Show cleaned areas')}"><img src="${esc(url(clean))}" alt=""></button>` : '';
       return `${this._viewHead(this._t('History'), this._t(items.length === 1 ? '{n} recent run' : '{n} recent runs', { n: items.length }))}
-        <div class="hist"><section class="panel hlist">${list}</section>
+        <div class="hist"><section class="panel hlist" data-keep="hist">${list}</section>
           <section class="panel pad stack" style="min-height:0">
             <div class="between"><div><h2 class="h">${esc(sel.title)}</h2><div class="small muted">${esc(sel.when)}</div></div><span class="small" style="color:${/complete/i.test(sel.status) ? 'var(--dv-ok)' : 'var(--dv-warnt)'}">${esc(sel.status)}</span></div>
-            <div class="himg" style="flex:1 1 auto"><img src="${esc(url(sel.url))}" alt="${this._t('Map of the {title} run', { title: esc(sel.title) })}" loading="lazy"></div>
+            <div class="himg" style="flex:1 1 auto"><img src="${esc(url(sel.url))}" alt="${this._t('Map of the {title} run', { title: esc(sel.title) })}" loading="lazy">${thumb}</div>
             ${obs.length ? `<div class="stack-s"><span class="lbl">${this._t('Obstacle photos')}</span><div class="obs">${obs.slice(0, 8).map(([k, u]) => `<figure><img src="${esc(url(u))}" alt="${esc(k)}" loading="lazy"><figcaption class="muted">${esc(k.replace(/^\d+:\s*/, '').replace(/%(\d+)/, '$1%'))}</figcaption></figure>`).join('')}</div></div>` : ''}
           </section></div>`;
     }
@@ -1981,7 +2021,10 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
           break;
         case 'pop': u.pop = u.pop === v ? null : v; break;
         case 'closepop': u.pop = null; break;
-        case 'hist': u.hist = Number(v); break;
+        case 'hist':
+          u.hist = Number(v);
+          for (const run in this._cleanMaps) if (this._cleanMaps[run] === 'failed') delete this._cleanMaps[run];
+          break;
         case 'speed': u.speed = v; break;
         case 'snooze': this._snooze[v] = Date.now() + 24 * 3600 * 1000; this._saveSnooze(); break;
         case 'unsnooze': this._snooze = {}; this._saveSnooze(); break;
