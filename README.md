@@ -78,7 +78,8 @@ The screenshots use a made-up floor plan. To retake them, see [`tools/screenshot
   Dock, Obstacle avoidance, Rooms, Maps, Schedule, Voice & sound, System and Maintenance.
   Desktop and tablet show the menu and the open category side by side; a phone opens each
   category on its own screen. If your model has it, it shows up.
-- **History.** Recent cleaning runs with their maps, plus obstacle photos.
+- **History.** Recent cleaning runs with their maps, plus obstacle photos. When the integration
+  also has a run's cleaned and uncleaned areas map, it shows as a thumbnail you can tap to open.
 - **Remote control.** A direction pad you press and hold to drive the robot, with three speeds.
 - **Full screen and kiosk friendly.** In a panel view the card pins itself to the visible screen
   and stops the page from scrolling. Optional back and menu buttons appear in every layout.
