@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
+
+- **Dutch translation.** Added Dutch (`nl`) translations for the card UI and visual editor,
+  selectable via the `language` option (`auto`, `en`, `fr`, `nl`) or automatically from your
+  Home Assistant profile language ([#17](https://github.com/The-Croz/dreame-vacuum-panel-card/issues/17)).
+- Localized the lifetime cleaning time hours unit (`h` / `u`).
+
+## 0.4.2
 
 - **Cleaned areas map in History.** When the integration has a second map of a run showing what
   was and wasn't cleaned, a thumbnail of it appears in the corner of the history map. Tap it to

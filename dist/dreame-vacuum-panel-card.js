@@ -4,7 +4,7 @@
  * Desktop, tablet and phone layouts in one card. MIT License.
  */
 (() => {
-  const VERSION = '0.4.1';
+  const VERSION = '0.5.0';
   const TAG = 'dreame-vacuum-panel-card';
 
   /* ------------------------------------------------------------------ */
@@ -226,6 +226,153 @@
       'Speed': 'Vitesse', 'Slow': 'Lente', 'Normal': 'Normale', 'Fast': 'Rapide',
       // Errors
       '{service} failed: {error}': 'Échec de {service} : {error}',
+    },
+    nl: {
+      // Card editor
+      'Vacuum': 'Stofzuiger', 'Map camera (optional)': 'Kaartcamera (optioneel)',
+      'Title (optional)': 'Titel (optioneel)', 'Layout': 'Indeling',
+      'Height (CSS, optional)': 'Hoogte (CSS, optioneel)', 'Accent color (CSS, optional)': 'Accentkleur (CSS, optioneel)',
+      'Corner radius (px, default 12)': 'Hoekafronding (px, standaard 12)', 'Default cleaning target': 'Standaard schoonmaakdoel',
+      'Show back button': 'Terugknop tonen', 'Show HA menu button': 'HA-menuknop tonen',
+      'Fill the screen in panel views': 'Scherm vullen in paneelweergaven', 'Show Water Tank Draining (needs drain & refill kit)': 'Waterreservoir legen tonen (afvoer- en navulset vereist)',
+      'Show Auto Water Refilling (needs drain & refill kit)': 'Automatisch water bijvullen tonen (afvoer- en navulset vereist)', 'Care warning at (%)': 'Onderhoudswaarschuwing bij (%)',
+      'Care critical at (%)': 'Onderhoud kritiek bij (%)', 'Language': 'Taal',
+      'Auto (by card width)': 'Auto (op kaartbreedte)', 'Desktop': 'Desktop',
+      'Tablet': 'Tablet', 'Phone': 'Telefoon',
+      'Auto (Home Assistant language)': 'Auto (taal van Home Assistant)', 'Set "entity" to your Dreame vacuum, e.g. entity: vacuum.my_robot': 'Stel "entity" in op je Dreame-stofzuiger, bijv. entity: vacuum.mijn_robot',
+      // Compact option labels (SHORT)
+      'short|Vacuum': 'Zuigen', 'short|Mop': 'Dweilen',
+      'short|Vac + Mop': 'Zuig + dweil', 'short|Mop after': 'Dweil erna',
+      'short|Routine': 'Routine', 'short|Deep': 'Diep',
+      'short|Deep mode': 'Diepmodus', 'short|All modes': 'Alle modi',
+      'short|Water saving': 'Waterbesparing', 'short|High': 'Hoog',
+      'short|Low': 'Laag', 'Quiet': 'Stil',
+      'Standard': 'Standaard', 'Slightly dry': 'Licht droog',
+      'Moist': 'Vochtig', 'Wet': 'Nat',
+      'Dry': 'Droog',
+      // Parts (CONS)
+      'Main brush': 'Hoofdborstel', 'Side brush': 'Zijborstel',
+      'Filter': 'Filter', 'Sensors': 'Sensoren',
+      'Mop pads': 'Dweilpads', 'Silver-ion module': 'Zilverionmodule',
+      'Detergent': 'Reinigingsmiddel', 'Squeegee': 'Rakel',
+      'Tank filter': 'Tankfilter', 'Deodorizer': 'Geurverfrisser',
+      'Wheel': 'Wiel', 'Scale inhibitor': 'Kalkremmer',
+      'Dirty water tank': 'Vuilwatertank', 'Onboard dirty tank': 'Vuilwatertank in robot',
+      'Fluffing roller': 'Pluisrol', 'Roller mop filter': 'Filter dweilrol',
+      'Water outlet filter': 'Wateruitlaatfilter', 'Dirty water channel': 'Vuilwaterkanaal',
+      // Settings menu (SETTINGS, MAINT)
+      'Cleaning': 'Schoonmaken', 'Recleaning, sequence, edges and gaps': 'Opnieuw reinigen, volgorde, randen en kieren',
+      'Behavior': 'Gedrag', 'Edges & gaps': 'Randen en kieren',
+      'Mopping': 'Dweilen', 'Mop pads, lifting and where to mop': 'Dweilpads, optillen en waar gedweild wordt',
+      'Where to mop': 'Waar dweilen', 'Carpet': 'Tapijt',
+      'Boost, recognition and carpet handling': 'Boost, herkenning en tapijtbehandeling', 'Dock': 'Dock',
+      'Mop washing, drying and emptying': 'Dweilen wassen, drogen en legen', 'Mop washing': 'Dweilen wassen',
+      'Drying': 'Drogen', 'Emptying & water': 'Legen en water',
+      'Obstacle avoidance': 'Obstakelontwijking', 'Detection, pets and camera': 'Detectie, huisdieren en camera',
+      'Detection': 'Detectie', 'Pets': 'Huisdieren',
+      'Camera & photos': 'Camera en foto’s', 'Rooms': 'Kamers',
+      'Per-room suction, water, route and order': 'Zuigkracht, water, route en volgorde per kamer', 'Maps': 'Kaarten',
+      'Floors, saving and rotation': 'Verdiepingen, opslaan en draaien', 'Schedule': 'Planning',
+      'Do not disturb and off-peak charging': 'Niet storen en laden buiten piekuren', 'Do not disturb': 'Niet storen',
+      'Off-peak charging': 'Laden buiten piekuren', 'Voice & sound': 'Stem en geluid',
+      'Volume, voice prompts and language': 'Volume, stemmeldingen en taal', 'System': 'Systeem',
+      'Child lock and other settings': 'Kinderslot en overige instellingen', 'Safety': 'Veiligheid',
+      'Maintenance': 'Onderhoud', 'Mapping, dock tools and backups': 'Kaarten maken, docktools en back-ups',
+      'Mapping': 'Kaarten maken', 'More': 'Meer',
+      // Per-room settings (ROOM_KEYS)
+      'Cleaning mode': 'Reinigingsmodus', 'Suction level': 'Zuigkracht',
+      'Wetness level': 'Vochtigheidsniveau', 'Mop pad humidity': 'Vochtigheid dweilpad',
+      'Water volume': 'Watervolume', 'Cleaning route': 'Reinigingsroute',
+      'Cleaning times': 'Aantal keer reinigen', 'Order': 'Volgorde',
+      'Floor material': 'Vloermateriaal', 'Floor material direction': 'Richting vloermateriaal',
+      'Name': 'Naam', 'Visibility': 'Zichtbaarheid',
+      'Start time': 'Starttijd', 'End time': 'Eindtijd',
+      // Navigation and shells
+      'Clean': 'Schoonmaken', 'Dock & care': 'Dock en onderhoud',
+      'Settings': 'Instellingen', 'History': 'Geschiedenis',
+      'Remote': 'Afstandsbediening', 'Map': 'Kaart',
+      'Vacuum map': 'Kaart van de stofzuiger', 'Vacuum sections': 'Onderdelen van de stofzuiger',
+      'Controls': 'Bediening', 'No map yet. Check the map camera entity (camera.*_map).': 'Nog geen kaart. Controleer de kaartcamera-entiteit (camera.*_map).',
+      'Entity {id} not found.': 'Entiteit {id} niet gevonden.', 'Back': 'Terug',
+      'Open Home Assistant menu': 'Home Assistant-menu openen', 'Close menu': 'Menu sluiten',
+      // Status and cleaning
+      'Room {id}': 'Kamer {id}', 'Mop wash paused': 'Dweilwassen gepauzeerd',
+      'Washing mops': 'Dweilen wassen', 'battery': 'batterij',
+      'cleaned': 'gereinigd', 'last run': 'laatste keer',
+      'Locate robot': 'Robot lokaliseren', 'Locate': 'Lokaliseren',
+      'Send to dock': 'Naar dock sturen', 'Stop': 'Stoppen',
+      'Pause': 'Pauzeren', 'Resume': 'Hervatten',
+      'Clean all': 'Alles schoonmaken', 'Clean {n} room': '{n} kamer schoonmaken',
+      'Clean {n} rooms': '{n} kamers schoonmaken', 'Pick rooms': 'Kies kamers',
+      'Clean zone': 'Zone schoonmaken', 'Draw a zone': 'Teken een zone',
+      'Spot clean': 'Plek schoonmaken', 'Tap the map': 'Tik op de kaart',
+      'Per-room settings': 'Instellingen per kamer', 'Use each room’s saved preferences': 'Gebruik de opgeslagen voorkeuren van elke kamer',
+      'Mode': 'Modus', 'Suction': 'Zuigkracht',
+      'Mop humidity': 'Dweilvochtigheid', 'Route': 'Route',
+      'Passes': 'Keren', 'Wetness': 'Vochtigheid',
+      'CleanGenius is choosing suction, water and route.': 'CleanGenius kiest zuigkracht, water en route.', 'Per-room settings are on, so each room uses its own settings.': 'Instellingen per kamer staan aan, dus elke kamer gebruikt zijn eigen instellingen.',
+      '{n} of {total} rooms': '{n} van {total} kamers', '1 zone': '1 zone',
+      'No zone yet': 'Nog geen zone', '1 spot': '1 plek',
+      'No spot yet': 'Nog geen plek', 'Whole map': 'Hele kaart',
+      'target|All rooms': 'Alles', 'All rooms': 'Alle kamers',
+      'Zone': 'Zone', 'Spot': 'Plek',
+      'What to clean': 'Wat schoonmaken', 'No rooms found on this map.': 'Geen kamers gevonden op deze kaart.',
+      'Clear': 'Wissen', 'Cleans every room on this map': 'Reinigt elke kamer op deze kaart',
+      'Drag on the map to draw a zone': 'Sleep over de kaart om een zone te tekenen', 'Zone {size}': 'Zone {size}',
+      'Spot placed · tap elsewhere to move it': 'Plek geplaatst · tik elders om te verplaatsen', 'Tap the map to place a spot': 'Tik op de kaart om een plek te plaatsen',
+      'Floor': 'Verdieping', 'Deselect {name}': '{name} deselecteren',
+      'Done': 'Klaar', 'Adjust': 'Aanpassen',
+      // Dock
+      'Drying mops': 'Dweilen drogen', '{n} min left': 'nog {n} min',
+      'Ready · robot docked': 'Gereed · robot in dock', 'Ready': 'Gereed',
+      'Busy': 'Bezig', 'Clean water': 'Schoon water',
+      'Dirty water': 'Vuil water', 'Dust bag': 'Stofzak',
+      'Emptying…': 'Legen…', 'Empty bin': 'Stofbak legen',
+      'Resume wash': 'Wassen hervatten', 'Pause wash': 'Wassen pauzeren',
+      'Wash mops': 'Dweilen wassen', 'Stop drying': 'Drogen stoppen',
+      'Dry mops': 'Dweilen drogen', 'Stop wash': 'Wassen stoppen',
+      'Send robot to dock': 'Robot naar dock sturen',
+      // Care alerts
+      'Care': 'Onderhoud', 'Care alerts': 'Onderhoudsmeldingen',
+      ', {n} new': ', {n} nieuw', 'Close care alerts': 'Onderhoudsmeldingen sluiten',
+      'Reported by the robot.': 'Gemeld door de robot.', 'Clear warning': 'Waarschuwing wissen',
+      ', about {n} {unit} left': ', nog ongeveer {n} {unit}', '{name} at {pct}%': '{name} op {pct}%',
+      'Refill the detergent cartridge soon{left}.': 'Vul de reinigingsmiddelcartridge binnenkort bij{left}.', 'Time to clean or replace{left}.': 'Tijd om te reinigen of te vervangen{left}.',
+      'I refilled it': 'Ik heb het bijgevuld', 'Mark as done': 'Markeren als gedaan',
+      'Check the clean water tank.': 'Controleer de schoonwatertank.', 'Check the dock.': 'Controleer het dock.',
+      'Clean water tank': 'Schoonwatertank', 'Detergent cartridge': 'Reinigingsmiddelcartridge',
+      '{label}: {value}': '{label}: {value}', '+{n} more care alert': '+{n} andere onderhoudsmelding',
+      '+{n} more care alerts': '+{n} andere onderhoudsmeldingen', '+{n} more': '+{n} meer',
+      'All parts': 'Alle onderdelen', 'All parts are in good shape.': 'Alle onderdelen zijn in goede staat.',
+      'Remind me tomorrow': 'Herinner me morgen', '{n} snoozed until tomorrow': '{n} uitgesteld tot morgen',
+      'Show': 'Tonen', 'View': 'Bekijken',
+      // Dock & care page
+      'Parts': 'Onderdelen', '{n} {unit} left': 'nog {n} {unit}',
+      'Reset': 'Reset', 'Reset {name}': '{name} resetten',
+      'No consumable data reported.': 'Geen gegevens over verbruiksonderdelen gemeld.', 'Lifetime': 'Totaal',
+      'Cleaning time': 'Schoonmaaktijd', 'Cleanings': 'Schoonmaakbeurten',
+      'Total area': 'Totale oppervlakte', 'First cleaning': 'Eerste schoonmaakbeurt',
+      'Dock settings': 'Dockinstellingen', 'Dock tools': 'Docktools',
+      'Dock, parts and lifetime totals': 'Dock, onderdelen en totalen', 'unit|h': 'u',
+      // Settings page
+      'No settings found for this robot.': 'Geen instellingen gevonden voor deze robot.', 'Settings categories': 'Instellingscategorieën',
+      '{name} · changes apply right away': '{name} · wijzigingen gelden direct', 'Room': 'Kamer',
+      'No per-room settings for this room.': 'Geen instellingen voor deze kamer.', 'Run': 'Starten',
+      'Run "{name}" now?': '"{name}" nu starten?',
+      // History
+      'No cleaning history reported yet.': 'Nog geen schoonmaakgeschiedenis gemeld.', '{n} recent run': '{n} recente schoonmaakbeurt',
+      '{n} recent runs': '{n} recente schoonmaakbeurten', 'Map of the {title} run': 'Kaart van schoonmaakbeurt {title}',
+      'Obstacle photos': 'Foto’s van obstakels', 'Show cleaned areas': 'Gereinigde gebieden tonen',
+      'Close cleaned areas map': 'Kaart met gereinigde gebieden sluiten',
+      // Remote
+      'Remote control': 'Afstandsbediening', 'Press and hold to drive. Obstacle sensors stay on.': 'Houd ingedrukt om te rijden. Obstakelsensoren blijven actief.',
+      'Direction pad': 'Richtingstoetsen', 'Forward': 'Vooruit',
+      'Backward': 'Achteruit', 'Turn left': 'Linksaf draaien',
+      'Turn right': 'Rechtsaf draaien', 'Speed': 'Snelheid',
+      'Slow': 'Langzaam', 'Normal': 'Normaal',
+      'Fast': 'Snel',
+      // Errors
+      '{service} failed: {error}': '{service} mislukt: {error}',
     },
   };
   const haHass = () => document.querySelector('home-assistant')?.hass;
@@ -574,7 +721,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
                 { value: 'auto', label: t('Auto (by card width)') }, { value: 'desktop', label: t('Desktop') }, { value: 'tablet', label: t('Tablet') }, { value: 'phone', label: t('Phone') }] } } },
               { name: 'default_target', selector: { select: { mode: 'dropdown', options: [{ value: 'all', label: t('All rooms') }, { value: 'rooms', label: t('Rooms') }] } } },
               { name: 'language', selector: { select: { mode: 'dropdown', options: [
-                { value: 'auto', label: t('Auto (Home Assistant language)') }, { value: 'en', label: 'English' }, { value: 'fr', label: 'Français' }] } } },
+                { value: 'auto', label: t('Auto (Home Assistant language)') }, { value: 'en', label: 'English' }, { value: 'fr', label: 'Français' }, { value: 'nl', label: 'Nederlands' }] } } },
               { name: 'height', selector: { text: {} } },
               { name: 'accent_color', selector: { text: {} } },
               { name: 'border_radius', selector: { number: { min: 0, max: 32, mode: 'box' } } },
@@ -1793,7 +1940,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const mins = (v, s) => {
         const u = s?.attributes?.unit_of_measurement || 'min';
         const n = num(v); if (n === null) return v;
-        if (/^min/.test(u)) return `${Math.round(n / 60).toLocaleString()} h`;
+        if (/^min/.test(u)) return `${Math.round(n / 60).toLocaleString()} ${this._t('unit|h')}`;
         return `${n.toLocaleString()} ${u}`;
       };
       const stats = [
