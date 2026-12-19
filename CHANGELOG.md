@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0
+
+- **Multiple vacuums.** Switch between two or more Dreame robots in the same card via the new
+  `vacuums` option (or visual editor multi-entity picker), accessible from every layout and view.
+  Inline pills appear for 2–3 robots on desktop and tablet, switching to a dropdown popover for
+  4+ robots, narrow tablets, and phones; each robot keeps its own map, rooms, dock, care alerts,
+  snoozes, settings and history ([#17](https://github.com/The-Croz/dreame-vacuum-panel-card/issues/17)).
+- **Mobile drawer overhaul.** The phone bottom sheet now keeps the drag handle, Clean/Dock tabs,
+  a pinned Done header when expanded, and the primary Clean/Stop/Dock action bar fixed in place
+  while cleaning controls scroll in the middle. Fixes clipped room chips while expanded, keeps
+  the map stable behind the open drawer, hides alert toasts while adjusting settings, and
+  tightens the phone top bar for kiosk navigation buttons.
+- **Layout, popover and polish fixes.** Care, menu and vacuum popovers now anchor to the button
+  that opened them and close with `Escape`; tablet bottom tab labels align on one baseline;
+  narrow and landscape tablets stack cleanly (including side-by-side map and D-pad in Remote and
+  scrollable obstacle photos in History); room chips stay scrollable on compact maps; consumable
+  names no longer truncate; sliders update their labels live while dragging; light-theme empty
+  map text and disabled switches have clearer states; and native selects use consistent alignment.
+
 ## 0.5.0
 
 - **Dutch translation.** Added Dutch (`nl`) translations for the card UI and visual editor,

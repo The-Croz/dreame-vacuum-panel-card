@@ -4,7 +4,7 @@
  * Desktop, tablet and phone layouts in one card. MIT License.
  */
 (() => {
-  const VERSION = '0.5.0';
+  const VERSION = '0.6.0';
   const TAG = 'dreame-vacuum-panel-card';
 
   /* ------------------------------------------------------------------ */
@@ -141,6 +141,8 @@
       'Show Water Tank Draining (needs drain & refill kit)': 'Afficher la vidange du réservoir (kit de vidange et remplissage requis)',
       'Show Auto Water Refilling (needs drain & refill kit)': 'Afficher le remplissage automatique (kit de vidange et remplissage requis)',
       'Care warning at (%)': 'Alerte d’entretien à (%)', 'Care critical at (%)': 'Entretien critique à (%)', 'Language': 'Langue',
+      'Additional vacuums (optional)': 'Aspirateurs supplémentaires (facultatif)', 'Vacuums': 'Aspirateurs', 'Switch vacuum': 'Changer d’aspirateur',
+      'Cleaning settings': 'Réglages de nettoyage', 'Unavailable': 'Indisponible',
       'Auto (by card width)': 'Auto (selon la largeur)', 'Desktop': 'Ordinateur', 'Tablet': 'Tablette', 'Phone': 'Téléphone',
       'Auto (Home Assistant language)': 'Auto (langue de Home Assistant)',
       'Set "entity" to your Dreame vacuum, e.g. entity: vacuum.my_robot': 'Indiquez votre aspirateur Dreame dans « entity », par ex. entity: vacuum.mon_robot',
@@ -237,6 +239,8 @@
       'Fill the screen in panel views': 'Scherm vullen in paneelweergaven', 'Show Water Tank Draining (needs drain & refill kit)': 'Waterreservoir legen tonen (afvoer- en navulset vereist)',
       'Show Auto Water Refilling (needs drain & refill kit)': 'Automatisch water bijvullen tonen (afvoer- en navulset vereist)', 'Care warning at (%)': 'Onderhoudswaarschuwing bij (%)',
       'Care critical at (%)': 'Onderhoud kritiek bij (%)', 'Language': 'Taal',
+      'Additional vacuums (optional)': 'Extra stofzuigers (optioneel)', 'Vacuums': 'Stofzuigers', 'Switch vacuum': 'Stofzuiger wisselen',
+      'Cleaning settings': 'Schoonmaakinstellingen', 'Unavailable': 'Niet beschikbaar',
       'Auto (by card width)': 'Auto (op kaartbreedte)', 'Desktop': 'Desktop',
       'Tablet': 'Tablet', 'Phone': 'Telefoon',
       'Auto (Home Assistant language)': 'Auto (taal van Home Assistant)', 'Set "entity" to your Dreame vacuum, e.g. entity: vacuum.my_robot': 'Stel "entity" in op je Dreame-stofzuiger, bijv. entity: vacuum.mijn_robot',
@@ -475,11 +479,35 @@ button{font-family:inherit;color:inherit}
 .seg.dis{opacity:.45;pointer-events:none}
 /* switch */
 .sw{width:46px;height:28px;border-radius:var(--dv-pill);border:0;background:var(--dv-div);position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw[disabled]{opacity:.45;cursor:default}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
 .sw[aria-checked="true"]{background:var(--dv-pbtn)}
 .sw[aria-checked="true"]::after{transform:translateX(18px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--dv-p);outline-offset:2px}
+/* vacuum switcher */
+.vseg{display:inline-flex;gap:3px;padding:3px;background:var(--dv-bg2);border-radius:var(--dv-pill);max-width:100%;overflow-x:auto;scrollbar-width:none;vertical-align:middle}
+.vseg::-webkit-scrollbar{display:none}
+.vseg button{min-height:34px;border:0;background:transparent;border-radius:var(--dv-pill);padding:0 12px;font-size:13px;font-weight:500;color:var(--dv-text2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
+.vseg button:hover{color:var(--dv-text)}
+.vseg button.on{background:var(--dv-bg);color:var(--dv-text);box-shadow:0 0 0 1px var(--dv-div),0 1px 3px rgba(0,0,0,.08)}
+.vseg .dot,.vbtn .dot{width:8px;height:8px}
+.vbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;max-width:240px;padding:0 10px 0 12px;border-radius:var(--dv-pill);border:1px solid var(--dv-div);background:var(--dv-bg);color:var(--dv-text);font-size:14px;font-weight:500;cursor:pointer;flex-shrink:0}
+.vbtn:hover,.vbtn.on{background:var(--dv-bg2)}
+.vbtn ha-icon{--mdc-icon-size:18px;color:var(--dv-text2)}
+.vbtn.sm{min-height:34px;max-width:120px;padding:0 6px 0 10px;font-size:13px;gap:5px}
+.vbtn.sm ha-icon{--mdc-icon-size:16px}
+.vlist{display:flex;flex-direction:column;padding:4px 0}
+.vlist button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;background:none;padding:8px 16px;text-align:left;cursor:pointer;color:var(--dv-text)}
+.vlist button:hover{background:var(--dv-bg2)}
+.vlist button.on{background:var(--dv-tint)}
+.vlist button .chk{color:var(--dv-pt);--mdc-icon-size:20px}
+.me-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--dv-tint);color:var(--dv-pt);display:grid;place-items:center;margin-bottom:10px;flex-shrink:0;cursor:pointer;position:relative;padding:0}
+.me-btn:hover,.me-btn.on{box-shadow:0 0 0 2px var(--dv-p)}
+.me-btn .dot{position:absolute;bottom:2px;right:2px;width:10px;height:10px;border:2px solid var(--dv-bg)}
+.rail button.me-btn{width:44px;min-height:44px;height:44px;border-radius:50%;color:var(--dv-pt);background:var(--dv-tint);margin-bottom:10px}
+.rail button.me-btn:hover,.rail button.me-btn.on{background:var(--dv-tint);color:var(--dv-pt);box-shadow:0 0 0 2px var(--dv-p)}
 /* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;flex-shrink:0}
 .chips::-webkit-scrollbar{display:none}
 .chips.wrap{flex-wrap:wrap;justify-content:center;overflow:visible}
 .chip{min-height:36px;border-radius:var(--dv-pill);border:1px solid var(--dv-div);background:var(--dv-bg);color:var(--dv-text);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:0 12px;cursor:pointer;white-space:nowrap;flex-shrink:0}
@@ -490,7 +518,8 @@ button{font-family:inherit;color:inherit}
 .row .name{flex:1 1 160px;min-width:0;font-size:14px}
 .row .val{font-size:14px;color:var(--dv-text2)}
 .row .seg{flex:1 1 100%}
-select.sel{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-bg2);border:1px solid var(--dv-div);border-radius:var(--dv-r-md);min-height:40px;padding:0 8px;max-width:100%;cursor:pointer}
+select.sel{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-bg2);border:1px solid var(--dv-div);border-radius:var(--dv-r-md);min-height:40px;line-height:1.35;padding:8px 30px 8px 10px;max-width:100%;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+select.sel[disabled]{opacity:.55;cursor:default}
 input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-bg2);border:1px solid var(--dv-div);border-radius:var(--dv-r-md);min-height:40px;padding:0 8px}
 .range{display:flex;align-items:center;gap:10px;flex:1 1 200px}
 .range input{flex:1;accent-color:var(--dv-pbtn);height:28px}
@@ -512,9 +541,12 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .fit img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .ov{position:absolute;inset:0;cursor:pointer}
 .ov.zone,.ov.spot{cursor:crosshair}
-.map-empty{position:absolute;inset:0;display:grid;place-items:center;color:#c9ccd1;font-size:14px;text-align:center;padding:24px}
+.map-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dv-text2);font-size:14px;text-align:center;padding:24px}
 .map-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:2}
 .map-bottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;z-index:2}
+.map-bottom .chips.wrap{max-height:82px;overflow-y:auto;scrollbar-width:thin}
+.short .map-bottom .chips.wrap,.narrow-tab .map-bottom .chips.wrap{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;max-height:none;scrollbar-width:none}
+.short .map-bottom .chips.wrap::-webkit-scrollbar,.narrow-tab .map-bottom .chips.wrap::-webkit-scrollbar{display:none}
 .map-top>*,.map-bottom>*{pointer-events:auto}
 .mpill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:var(--dv-pill);background:var(--dv-bg);border:1px solid var(--dv-div);font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .mpill select{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;min-height:36px}
@@ -557,8 +589,9 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .lv.ok b{color:var(--dv-ok)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 /* care */
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
 .part{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--dv-r-md);background:var(--dv-bg2);min-width:0}
+.part-name{font-weight:500;font-size:14px;line-height:1.25}
 .ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
 .ring>span{width:42px;height:42px;border-radius:50%;background:var(--dv-bg2);display:grid;place-items:center;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 /* settings */
@@ -576,8 +609,10 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .sitem b{display:block;font-size:15px;font-weight:500}
 .sitem .xs{display:block}
 .sitem>ha-icon:last-child{color:var(--dv-text2)}
-.ph .slist{max-height:none}
+.ph .slist{max-height:none;padding:0;overflow:hidden}
+.ph .sitem{border-radius:0;padding:10px 14px}
 .ph .sitem+.sitem{border-top:1px solid var(--dv-div);border-radius:0}
+.ph .levels.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sdet{display:flex;flex-direction:column;gap:18px;padding:2px 2px 12px}
 .sdet>*{width:100%;max-width:820px}
 .sdh{display:flex;align-items:center;gap:14px;padding:6px 4px 0}
@@ -591,7 +626,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .hitem{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-radius:var(--dv-r-md);background:transparent;padding:8px 10px;cursor:pointer;text-align:left}
 .hitem:hover{background:var(--dv-bg2)}
 .hitem.on{background:var(--dv-tint)}
-.himg{background:var(--dv-mapbg);border-radius:var(--dv-r-md);position:relative;overflow:hidden;min-height:260px}
+.himg{background:var(--dv-mapbg);border-radius:var(--dv-r-md);position:relative;overflow:hidden;min-height:220px;max-height:520px;flex:1 1 260px}
 .himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .cmap{position:absolute;right:10px;bottom:10px;width:clamp(88px,26%,160px);aspect-ratio:1;padding:0;border:1px solid var(--dv-div);border-radius:var(--dv-r-md);background:var(--dv-bg);box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden;cursor:zoom-in}
 .himg .cmap img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
@@ -608,9 +643,9 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .dpad button ha-icon{--mdc-icon-size:30px}
 .dpad .c{background:var(--dv-pbtn);color:#fff}
 /* ---------- desktop ---------- */
-.desk{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(340px,400px);grid-template-rows:minmax(0,1fr);gap:12px;padding:12px;height:100%}
+.desk{display:grid;grid-template-columns:88px minmax(0,1fr) clamp(320px,28%,390px);grid-template-rows:minmax(0,1fr);gap:12px;padding:12px;height:100%}
 .desk.v{grid-template-columns:88px minmax(0,1fr)}
-.desk.rm{grid-template-columns:88px minmax(0,1fr) minmax(360px,420px)}
+.desk.rm{grid-template-columns:88px minmax(0,1fr) clamp(320px,30%,400px)}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
 .col.scroll{overflow:auto;margin:-12px -12px -12px 0;padding:12px 12px 12px 0}
 .col .mapbox{flex:1 1 auto}
@@ -628,13 +663,13 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .desk .view{margin:-12px -12px -12px 0;padding:12px 12px 12px 0}
 .desk.v .view{display:flex;flex-direction:column}
 .desk.v .hist{flex:1 1 auto;height:auto}
-.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:4px 4px 12px}
-.st{display:flex;align-items:center;gap:18px;padding:14px 14px 14px 20px;flex-wrap:wrap}
-.st .meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--dv-text2)}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:10px 14px;padding:12px 14px 12px 18px;flex-wrap:wrap}
+.st .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dv-text2)}
 .st .meta span{display:inline-flex;align-items:center;gap:6px}
 .st .meta ha-icon{--mdc-icon-size:16px}
 .st .meta b{color:var(--dv-text);font-weight:500}
-.st .state{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;color:var(--dv-text)}
+.st .state{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--dv-text)}
 .st .state .dot{width:10px;height:10px}
 .ibtn.on{background:var(--dv-tint);color:var(--dv-pt)}
 .ibtn .badge{top:2px;right:2px}
@@ -642,23 +677,45 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 .tab{display:flex;flex-direction:column;height:100%}
 .tab-scroll{flex:1 1 auto;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .tab-map{height:clamp(320px,52vh,640px);flex-shrink:0}
+.L-tablet:not(.short) .tab-remote .tab-map{height:clamp(240px,38vh,420px)}
+.L-tablet:not(.narrow-tab).short .tab-remote{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:12px;overflow:hidden}
+.L-tablet:not(.narrow-tab).short .tab-remote .tab-map{height:100%;min-height:0}
+.L-tablet:not(.narrow-tab).short .tab-remote>.panel.pad{overflow:auto;min-height:0}
 .tab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.narrow-tab .tab-grid{grid-template-columns:1fr}
+.L-tablet:not(.narrow-tab) .sset{grid-template-columns:clamp(220px,32%,290px) minmax(0,1fr)}
+.narrow-tab .sset{grid-template-columns:minmax(190px,220px) minmax(0,1fr)}
+.L-tablet:not(.narrow-tab) .hist{grid-template-columns:clamp(220px,34%,320px) minmax(0,1fr)}
+.narrow-tab .hist{grid-template-columns:1fr;height:auto}
+.narrow-tab .hlist{max-height:220px}
 .tabs{display:flex;justify-content:space-around;padding:4px 8px;border-top:1px solid var(--dv-div);background:var(--dv-bg);flex-shrink:0}
-.tabs button{flex:1 1 0;min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dv-text2);font-size:12px;font-weight:500;cursor:pointer;position:relative}
+.tabs button{flex:1 1 0;min-width:0;min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;color:var(--dv-text2);font-size:12px;font-weight:500;cursor:pointer;position:relative}
+.tabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabs button ha-icon{padding:4px 16px;border-radius:var(--dv-pill)}
 .tabs button.on{color:var(--dv-pt)}
-.tabs button.on ha-icon{background:var(--dv-tint);border-radius:var(--dv-pill);padding:4px 16px}
+.tabs button.on ha-icon{background:var(--dv-tint)}
 .tabs .badge{top:4px;right:calc(50% - 26px)}
 /* ---------- phone ---------- */
 .ph{position:relative;height:100%;overflow:hidden;background:var(--dv-mapbg)}
-.ph .map{top:72px;bottom:var(--sheet-h,300px)}
-.ph-top{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:4}
-.spill{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:var(--dv-pill);min-height:52px;background:var(--dv-bg);border:1px solid var(--dv-div);box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:74%;overflow:auto;background:var(--dv-bg);border-radius:var(--dv-r-sheet) var(--dv-r-sheet) 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:0 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:12px}
-.grab{align-self:center;width:40px;height:5px;border-radius:var(--dv-pill);background:var(--dv-div);margin-top:8px;flex-shrink:0}
-.stabs{display:flex;border-bottom:1px solid var(--dv-div);margin:0 -14px;padding:0 10px;flex-shrink:0}
+.ph .map{top:62px;bottom:var(--sheet-h,300px)}
+.ph-top{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;z-index:4}
+.ph-top .fab{width:42px;height:42px}
+.spill{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:var(--dv-pill);min-height:46px;background:var(--dv-bg);border:1px solid var(--dv-div);box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--dv-text);text-align:left}
+button.spill{cursor:pointer}
+button.spill:hover{background:var(--dv-bg2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:76%;overflow:hidden;background:var(--dv-bg);border-radius:var(--dv-r-sheet) var(--dv-r-sheet) 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:0;z-index:3;display:flex;flex-direction:column;gap:0}
+.sheet-head{flex-shrink:0;display:flex;flex-direction:column}
+.grab-btn{border:0;background:none;padding:0;width:100%;min-height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;flex-shrink:0}
+.grab-wrap{width:100%;min-height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.grab{width:40px;height:5px;border-radius:var(--dv-pill);background:var(--dv-div);flex-shrink:0}
+.stabs{display:flex;border-bottom:1px solid var(--dv-div);padding:0 10px;flex-shrink:0}
 .stabs button{flex:1 1 0;min-height:44px;border:0;background:none;font-size:14px;font-weight:500;color:var(--dv-text2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .stabs button.on{color:var(--dv-pt);border-bottom-color:var(--dv-p)}
 .stabs ha-icon{--mdc-icon-size:18px}
+.sheet-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-bottom:1px solid var(--dv-div);flex-shrink:0}
+.sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.sheet-body>*{flex-shrink:0}
+.sheet-foot{flex-shrink:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--dv-div);background:var(--dv-bg)}
 .summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:var(--dv-r);border:0;background:var(--dv-bg2);color:var(--dv-text);font-size:14px;cursor:pointer;text-align:left;width:100%}
 .ph.v{background:var(--dv-page);display:flex;flex-direction:column}
 .ph-head{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 4px;min-height:60px;background:var(--dv-bg);border-bottom:1px solid var(--dv-div);flex-shrink:0}
@@ -676,6 +733,10 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       super();
       this.attachShadow({ mode: 'open' });
       this._ui = { view: 'clean', target: null, sel: [], zone: null, spot: null, passes: 1, sheetTab: 'clean', sheetOpen: false, pop: null, hist: 0, room: null, speed: 'normal' };
+      this._vacuums = [];
+      this._activeIdx = 0;
+      this._popAnchor = null;
+      this._collapsedSheetH = 0;
       this._regions = {};
       this._shellKey = null;
       this._nat = null;
@@ -686,6 +747,8 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       this._cleanMaps = {}; // history run -> true | false | 'checking' | 'failed'
       this._onClick = this._onClick.bind(this);
       this._onChange = this._onChange.bind(this);
+      this._onInput = this._onInput.bind(this);
+      this._onKey = this._onKey.bind(this);
       this._onDown = this._onDown.bind(this);
       this._onMove = this._onMove.bind(this);
       this._onUp = this._onUp.bind(this);
@@ -704,7 +767,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     static getConfigForm() {
       const t = (s) => tr(langOf(haHass()), s);
       const labels = {
-        entity: 'Vacuum', map_entity: 'Map camera (optional)', title: 'Title (optional)', layout: 'Layout',
+        entity: 'Vacuum', vacuums: 'Additional vacuums (optional)', map_entity: 'Map camera (optional)', title: 'Title (optional)', layout: 'Layout',
         height: 'Height (CSS, optional)', accent_color: 'Accent color (CSS, optional)', border_radius: 'Corner radius (px, default 12)', default_target: 'Default cleaning target',
         show_back: 'Show back button', show_menu: 'Show HA menu button', fullscreen: 'Fill the screen in panel views',
         show_water_tank_draining: 'Show Water Tank Draining (needs drain & refill kit)', show_auto_water_refilling: 'Show Auto Water Refilling (needs drain & refill kit)',
@@ -713,6 +776,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       return {
         schema: [
           { name: 'entity', required: true, selector: { entity: { filter: { domain: 'vacuum', integration: 'dreame_vacuum' } } } },
+          { name: 'vacuums', selector: { entity: { multiple: true, filter: { domain: 'vacuum', integration: 'dreame_vacuum' } } } },
           { name: 'map_entity', selector: { entity: { filter: { domain: 'camera', integration: 'dreame_vacuum' } } } },
           { name: 'title', selector: { text: {} } },
           {
@@ -740,9 +804,67 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     }
 
     setConfig(config) {
-      if (!config || !config.entity || !String(config.entity).startsWith('vacuum.')) {
+      const prevEntity = this._vacuums?.[this._activeIdx]?.entity;
+      const list = [];
+      const seen = new Set();
+      const pushVac = (item, isTop = false) => {
+        if (!item) return;
+        const raw = typeof item === 'string' ? { entity: item } : item;
+        const entity = String(raw.entity || '').trim();
+        if (!entity.startsWith('vacuum.')) return;
+        if (seen.has(entity)) {
+          const existing = list.find((v) => v.entity === entity);
+          if (existing) {
+            if (isTop) {
+              if (!existing.title && raw.title) existing.title = raw.title;
+              if (!existing.map_entity && raw.map_entity) existing.map_entity = raw.map_entity;
+              if (!existing.entities && raw.entities) existing.entities = raw.entities;
+            } else {
+              if (raw.title) existing.title = raw.title;
+              if (raw.map_entity) existing.map_entity = raw.map_entity;
+              if (raw.entities) existing.entities = raw.entities;
+              if (raw.show_water_tank_draining !== undefined) existing.show_water_tank_draining = raw.show_water_tank_draining;
+              if (raw.show_auto_water_refilling !== undefined) existing.show_auto_water_refilling = raw.show_auto_water_refilling;
+            }
+          }
+          return;
+        }
+        seen.add(entity);
+        list.push({
+          entity,
+          title: raw.title,
+          map_entity: raw.map_entity,
+          entities: raw.entities,
+          show_water_tank_draining: raw.show_water_tank_draining,
+          show_auto_water_refilling: raw.show_auto_water_refilling,
+        });
+      };
+      if (config?.entity) {
+        pushVac({
+          entity: config.entity,
+          title: config.title,
+          map_entity: config.map_entity,
+          entities: config.entities,
+        }, true);
+      }
+      if (Array.isArray(config?.vacuums)) {
+        for (const v of config.vacuums) pushVac(v, false);
+      }
+      if (config?.entity && Array.isArray(config?.vacuums)) {
+        // Ensure top-level fallbacks apply if entity was listed in vacuums without overrides
+        const topEntry = list.find((v) => v.entity === String(config.entity).trim());
+        if (topEntry) {
+          if (!topEntry.title && config.title) topEntry.title = config.title;
+          if (!topEntry.map_entity && config.map_entity) topEntry.map_entity = config.map_entity;
+          if (!topEntry.entities && config.entities) topEntry.entities = config.entities;
+        }
+      }
+      if (!list.length) {
         throw new Error(tr(langOf(this._hass || haHass(), config), 'Set "entity" to your Dreame vacuum, e.g. entity: vacuum.my_robot'));
       }
+      this._vacuums = list;
+      const keepIdx = prevEntity ? list.findIndex((v) => v.entity === prevEntity) : -1;
+      this._activeIdx = keepIdx >= 0 ? keepIdx : 0;
       this._config = { layout: 'auto', fullscreen: true, show_water_tank_draining: false, show_auto_water_refilling: false, care_warning: 20, care_critical: 10, default_target: 'all', ...config };
       this._lang = langOf(this._hass || haHass(), this._config);
       this._ui.target = this._ui.target || this._config.default_target;
@@ -786,6 +908,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const root = this.shadowRoot;
       root.addEventListener('click', this._onClick);
       root.addEventListener('change', this._onChange);
+      root.addEventListener('input', this._onInput);
       root.addEventListener('pointerdown', this._onDown);
       root.addEventListener('pointermove', this._onMove);
       root.addEventListener('pointerup', this._onUp);
@@ -799,14 +922,15 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
           if (w > 0) this._w = w;
           const rendered = this._shellKey ? this._shellKey.split(':')[0] : null;
           if (rendered !== this._layout()) this._schedule();
-          else { this._applyFs(); this._fit(); }
+          else { this._syncSizeClasses(); this._applyFs(); this._fit(); this._positionPop(); }
         });
       }
       this._ro.observe(this);
-      this._onWin = this._onWin || (() => this._applyFs());
+      this._onWin = this._onWin || (() => { this._syncSizeClasses(); this._applyFs(); this._positionPop(); });
       // A held drive button must never outlive the page: stop if it is hidden, blurred or unloaded.
       this._onHide = this._onHide || (() => this._stopHold());
       document.addEventListener('visibilitychange', this._onHide);
+      window.addEventListener('keydown', this._onKey);
       window.addEventListener('blur', this._onHide);
       window.addEventListener('pagehide', this._onHide);
       window.addEventListener('resize', this._onWin);
@@ -818,6 +942,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 
     disconnectedCallback() {
       document.removeEventListener('visibilitychange', this._onHide);
+      window.removeEventListener('keydown', this._onKey);
       window.removeEventListener('blur', this._onHide);
       window.removeEventListener('pagehide', this._onHide);
       window.removeEventListener('resize', this._onWin);
@@ -832,7 +957,8 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     /* ---------- discovery ---------- */
     _discover() {
       const h = this._hass;
-      const vid = this._config.entity;
+      const vac = this._activeVac;
+      const vid = this._activeEntity;
       const obj = vid.split('.')[1];
       const reg = h.entities || {};
       this._regRef = h.entities;
@@ -845,12 +971,15 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         const key = o.startsWith(obj + '_') ? o.slice(obj.length + 1) : (reg[id]?.translation_key || o);
         if (!map[`${d}.${key}`]) map[`${d}.${key}`] = id;
       }
-      for (const [k, v] of Object.entries(this._config.entities || {})) map[k] = v;
+      const overrides = vac?.entities || (this._activeIdx === 0 ? this._config.entities : null) || {};
+      for (const [k, v] of Object.entries(overrides)) map[k] = v;
       this._map = map;
       const d = dev && h.devices ? h.devices[dev] : null;
       this._devName = d ? (d.name_by_user || d.name) : null;
-      this._camId = this._config.map_entity || map['camera.map'] || null;
-      this._tracked = [...new Set([vid, this._camId, ...Object.values(map)].filter(Boolean))];
+      const camOverride = vac?.map_entity || (this._activeIdx === 0 ? this._config.map_entity : null);
+      this._camId = camOverride || map['camera.map'] || null;
+      const vacIds = (this._vacuums || []).map((v) => v.entity);
+      this._tracked = [...new Set([...vacIds, vid, this._camId, ...Object.values(map)].filter(Boolean))];
     }
 
     _signature() {
@@ -864,10 +993,16 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     _t(key, vars) { return tr(this._lang, key, vars); }
 
     /* ---------- state accessors ---------- */
+    get _activeVac() { return this._vacuums?.[this._activeIdx] || this._vacuums?.[0] || null; }
+    get _activeEntity() { return this._activeVac?.entity || this._config?.entity; }
+    _optFlag(key) {
+      const v = this._activeVac;
+      return v && v[key] !== undefined ? v[key] : this._config?.[key];
+    }
     _id(domain, key) { return this._map?.[`${domain}.${key}`]; }
     _st(domain, key) { const id = this._id(domain, key); return id ? this._hass.states[id] : undefined; }
     _live(domain, key) { const s = this._st(domain, key); return s && !OFF_STATES.includes(s.state) ? s : undefined; }
-    get _v() { return this._hass?.states[this._config.entity]; }
+    get _v() { return this._hass?.states[this._activeEntity]; }
     get _a() { return this._v?.attributes || {}; }
     get _cam() { return this._camId ? this._hass.states[this._camId] : undefined; }
 
@@ -878,12 +1013,79 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       if (dn && n.toLowerCase().startsWith(dn.toLowerCase())) n = n.slice(dn.length).trim();
       return human(n) || id;
     }
+    _vacTitle(vac) {
+      if (!vac) return '';
+      if (vac.title) return vac.title;
+      const reg = this._hass?.entities || {};
+      const devId = reg[vac.entity]?.device_id;
+      const dev = devId && this._hass?.devices ? this._hass.devices[devId] : null;
+      if (dev) return dev.name_by_user || dev.name;
+      const fn = this._hass?.states[vac.entity]?.attributes?.friendly_name || vac.entity;
+      return fn.split(/\s{2,}/)[0];
+    }
+    _vacSummary(vac) {
+      const so = this._hass?.states[vac.entity];
+      const title = this._vacTitle(vac);
+      if (!so) return { title, entity: vac.entity, dot: 'err', stateText: this._t('Unavailable'), battery: null, available: false };
+      const a = so.attributes || {};
+      const st = so.state;
+      const vs = String(a.vacuum_state || '');
+      const washingPaused = !!a.washing_paused || vs === 'washing_paused';
+      const washing = !washingPaused && (!!a.washing || vs === 'washing');
+      const running = st === 'cleaning' || st === 'returning' || (a.running && !a.paused);
+      const paused = st === 'paused' || (!!a.paused && !running);
+      let stateText = human(a.status) || this._fmt(so);
+      if (washingPaused) stateText = this._t('Mop wash paused');
+      else if (washing) stateText = this._t('Washing mops');
+      let dot = '';
+      if (st === 'error' || OFF_STATES.includes(st)) dot = 'err';
+      else if (washingPaused) dot = 'warn';
+      else if (running) dot = 'ok';
+      else if (paused || st === 'returning') dot = 'warn';
+      const battery = num(a.battery);
+      return { title, entity: vac.entity, dot, stateText, battery, available: !OFF_STATES.includes(st) };
+    }
     _title() {
-      if (this._config.title) return this._config.title;
-      if (this._devName) return this._devName;
-      const fn = this._a.friendly_name || this._config.entity;
-      const parts = fn.split(/\s{2,}/);
-      return parts[0];
+      return this._vacTitle(this._activeVac);
+    }
+
+    _selectVacuum(idx) {
+      if (!this._vacuums || idx < 0 || idx >= this._vacuums.length) return;
+      this._ui.pop = null;
+      this._popAnchor = null;
+      if (idx === this._activeIdx) { this._schedule(); return; }
+      this._stopHold();
+      this._activeIdx = idx;
+      this._ui.sel = [];
+      this._ui.zone = null;
+      this._ui.spot = null;
+      this._ui.hist = 0;
+      this._ui.room = null;
+      this._map = null;
+      this._nat = null;
+      this._fitW = 0;
+      this._fitH = 0;
+      this._imgSrc = null;
+      this._zoom = { s: 1, x: 0, y: 0 };
+      this._shellKey = null;
+      if (this._hass) {
+        this._discover();
+        this._sig = this._signature();
+      }
+      this._schedule();
+    }
+
+    _isNarrowTab() {
+      return this._layout() === 'tablet' && (this.clientWidth || this._w || 1200) < 740;
+    }
+
+    _syncSizeClasses() {
+      const card = this.shadowRoot?.querySelector('ha-card.dv');
+      if (!card) return;
+      const w = this.clientWidth || this._w || card.clientWidth || 0;
+      const h = card.clientHeight || this.clientHeight || 0;
+      card.classList.toggle('narrow-tab', this._layout() === 'tablet' && w > 0 && w < 740);
+      card.classList.toggle('short', h > 0 && h < 720);
     }
 
     _layout() {
@@ -1015,7 +1217,8 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         if (v && !/^(installed|normal|idle|ok)$/i.test(String(v))) notes.push({ id: `tank_${k}`, level: 'warn', icon: 'mdi:home-alert-outline', title: this._t('{label}: {value}', { label: this._t(label), value: human(v) }), desc: this._t('Check the dock.'), action: null });
       }
       const now = Date.now();
-      return includeSnoozed ? notes : notes.filter((n) => !(this._snooze[n.id] > now));
+      const ent = this._activeEntity;
+      return includeSnoozed ? notes : notes.filter((n) => !((this._snooze[`${ent}:${n.id}`] > now) || (this._snooze[n.id] > now)));
     }
 
     _loadSnooze() { try { return JSON.parse(localStorage.getItem('dvpc-snooze') || '{}'); } catch (e) { return {}; } }
@@ -1164,8 +1367,11 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       if (!this._map) this._discover();
       const v = this._v;
       if (!v) {
-        root.innerHTML = `<style>${CSS}</style><ha-card class="dv" style="--dv-h:auto;min-height:0"><div class="pad"><b>Dreame Vacuum Panel Card</b><p class="muted">${this._t('Entity {id} not found.', { id: `<code>${esc(this._config.entity)}</code>` })}</p></div></ha-card>`;
+        const sw = this._vacSwitch('inline');
+        root.innerHTML = `<style>${CSS}</style><ha-card class="dv" style="--dv-h:auto;min-height:0"><div class="pad stack"><b>Dreame Vacuum Panel Card</b>${sw ? `<div>${sw}</div>` : ''}<p class="muted" style="margin:0">${this._t('Entity {id} not found.', { id: `<code>${esc(this._activeEntity)}</code>` })}</p></div><div data-r="pop"></div></ha-card>`;
         this._shellKey = null;
+        this._renderRegions(true);
+        this._positionPop();
         return;
       }
       const lay = this._layout();
@@ -1200,6 +1406,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
           this._sheetRO.observe(sheet);
         }
       }
+      this._syncSizeClasses();
       this._applyFs(false); // reuse cached geometry so a rebuilt shell is born in place
       this._renderRegions();
       const img = root.querySelector('[data-img]');
@@ -1209,6 +1416,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       if (empty) empty.hidden = !!url;
       this._placeSheet();
       this._fit();
+      this._positionPop();
     }
 
     /* "App within an app": in a panel view the card leaves HA's flow and pins itself to the
@@ -1274,9 +1482,66 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const sheet = root.querySelector('.sheet');
       const ph = root.querySelector('.ph');
       if (!sheet || !ph) return;
+      if (this._ui.sheetOpen && this._collapsedSheetH) {
+        ph.style.setProperty('--sheet-h', `${this._collapsedSheetH}px`);
+        return;
+      }
       const hgt = sheet.offsetHeight;
-      ph.style.setProperty('--sheet-h', `${hgt + 8}px`);
+      const cap = Math.min(hgt + 8, Math.round((ph.clientHeight || 800) * 0.56));
+      if (!this._ui.sheetOpen) this._collapsedSheetH = cap;
+      ph.style.setProperty('--sheet-h', `${cap}px`);
       this._fit();
+    }
+
+    _positionPop() {
+      const root = this.shadowRoot;
+      const pop = root?.querySelector('.popover');
+      const card = root?.querySelector('ha-card.dv');
+      if (!pop || !card) return;
+      const cr = card.getBoundingClientRect();
+      if (!cr.width || !cr.height) return;
+      const lay = this._layout();
+      const v = this._ui.pop;
+      // On phone, anchor below the top bar or phone header so it never covers the pills weirdly
+      let anchor = this._popAnchor && this._popAnchor.isConnected ? this._popAnchor : null;
+      if (!anchor) anchor = root.querySelector(`[data-a="pop"][data-v="${v}"]`);
+      if (anchor && !anchor.offsetParent && anchor.getBoundingClientRect().width === 0) anchor = null;
+      pop.style.left = '';
+      pop.style.right = '';
+      pop.style.top = '';
+      pop.style.bottom = '';
+      if (!anchor) {
+        pop.style.top = '70px';
+        pop.style.right = '14px';
+        pop.style.maxHeight = `${Math.max(160, cr.height - 86)}px`;
+        return;
+      }
+      const ar = anchor.getBoundingClientRect();
+      const popW = Math.min(pop.offsetWidth || 320, cr.width - 24);
+      const inRail = lay === 'desktop' && anchor.closest('.rail');
+      let left;
+      if (inRail) {
+        left = ar.right - cr.left + 10;
+      } else {
+        left = ar.right - cr.left - popW;
+      }
+      left = clamp(left, 12, Math.max(12, cr.width - popW - 12));
+      const spaceBelow = cr.bottom - ar.bottom - 16;
+      const spaceAbove = ar.top - cr.top - 16;
+      if (inRail) {
+        const top = clamp(ar.top - cr.top, 12, Math.max(12, cr.height - 200));
+        pop.style.top = `${Math.round(top)}px`;
+        pop.style.maxHeight = `${Math.max(160, Math.round(cr.height - top - 16))}px`;
+      } else if (spaceBelow >= 220 || spaceBelow >= spaceAbove) {
+        const top = ar.bottom - cr.top + 8;
+        pop.style.top = `${Math.round(top)}px`;
+        pop.style.maxHeight = `${Math.max(140, Math.round(cr.height - top - 16))}px`;
+      } else {
+        const bottom = cr.bottom - ar.top + 8;
+        pop.style.bottom = `${Math.round(bottom)}px`;
+        pop.style.maxHeight = `${Math.max(140, Math.round(cr.height - bottom - 16))}px`;
+      }
+      pop.style.left = `${Math.round(left)}px`;
     }
 
     _sampleBg(img) {
@@ -1346,7 +1611,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
             </div><nav class="tabs" data-r="nav" aria-label="${this._t('Vacuum sections')}"></nav><div data-r="pop"></div></div>`;
         }
         if (view === 'remote') {
-          return `<div class="tab"><div class="tab-scroll"><div class="tab-map">${this._mapShell(false).replace('class="panel mapbox"', 'class="panel mapbox" style="height:100%"')}</div><section class="panel pad" data-r="view"></section></div><nav class="tabs" data-r="nav"></nav><div data-r="pop"></div></div>`;
+          return `<div class="tab"><div class="tab-scroll tab-remote"><div class="tab-map">${this._mapShell(false).replace('class="panel mapbox"', 'class="panel mapbox" style="height:100%"')}</div><section class="panel pad" data-r="view"></section></div><nav class="tabs" data-r="nav"></nav><div data-r="pop"></div></div>`;
         }
         return `<div class="tab"><div class="tab-scroll" data-r="view"></div><nav class="tabs" data-r="nav" aria-label="${this._t('Vacuum sections')}"></nav><div data-r="pop"></div></div>`;
       }
@@ -1399,8 +1664,31 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         return `<button class="${on ? 'on' : ''}" data-a="view" data-v="${id}" ${on ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span>${badge}</button>`;
       }).join('');
       const ha = this._haNav();
-      if (lay === 'desktop') return `${ha ? `<div class="hanav">${ha}</div>` : ''}<div class="me" title="${esc(this._title())}">${ic('mdi:robot-vacuum')}</div>${items}`;
+      if (lay === 'desktop') {
+        const multi = (this._vacuums?.length || 0) > 1;
+        const cur = multi ? this._vacSummary(this._activeVac) : null;
+        const me = multi
+          ? `<button class="me-btn ${this._ui.pop === 'vac' ? 'on' : ''}" data-a="pop" data-v="vac" aria-label="${this._t('Switch vacuum')}" title="${esc(this._title())}">${ic('mdi:robot-vacuum')}<span class="dot ${cur.dot}"></span></button>`
+          : `<div class="me" title="${esc(this._title())}">${ic('mdi:robot-vacuum')}</div>`;
+        return `${ha ? `<div class="hanav">${ha}</div>` : ''}${me}${items}`;
+      }
       return ha ? `<div class="hanav">${ha}</div>${items}` : items;
+    }
+
+    _vacSwitch(mode = 'inline') {
+      if ((this._vacuums?.length || 0) <= 1) return '';
+      const cur = this._vacSummary(this._activeVac);
+      if (mode === 'compact') {
+        return `<button class="vbtn sm ${this._ui.pop === 'vac' ? 'on' : ''}" data-a="pop" data-v="vac" aria-label="${this._t('Switch vacuum')}" title="${esc(cur.title)}"><span class="dot ${cur.dot}"></span><span class="ell">${esc(cur.title)}</span>${ic('mdi:chevron-down')}</button>`;
+      }
+      if (this._vacuums.length <= 3 && !this._isNarrowTab()) {
+        return `<div class="vseg" role="group" aria-label="${this._t('Switch vacuum')}">${this._vacuums.map((vac, i) => {
+          const s = this._vacSummary(vac);
+          const on = i === this._activeIdx;
+          return `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-a="vac" data-v="${i}" title="${esc(s.stateText)}"><span class="dot ${s.dot}"></span><span class="ell">${esc(s.title)}</span></button>`;
+        }).join('')}</div>`;
+      }
+      return `<button class="vbtn ${this._ui.pop === 'vac' ? 'on' : ''}" data-a="pop" data-v="vac" aria-label="${this._t('Switch vacuum')}" title="${esc(cur.title)}"><span class="dot ${cur.dot}"></span><span class="ell">${esc(cur.title)}</span>${ic('mdi:chevron-down')}</button>`;
     }
 
     // Back / HA-menu buttons for kiosk mode (HA header hidden). Shared by every layout.
@@ -1448,10 +1736,12 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const area = this._measure('cleaned_area', 'cleaned_area', 'm²');
       const time = this._measure('cleaning_time', 'cleaning_time', 'min');
       const showProg = (s.running || s.paused) && prog !== null;
+      const multi = (this._vacuums?.length || 0) > 1;
+      const titleEl = multi ? this._vacSwitch('inline') : `<h1 class="h" style="font-size:22px">${esc(this._title())}</h1>`;
       return `<div class="st">
         <div class="stack-s grow">
-          <div class="rowf" style="flex-wrap:wrap;gap:6px 16px">
-            <h1 class="h" style="font-size:22px">${esc(this._title())}</h1>
+          <div class="rowf" style="flex-wrap:wrap;gap:6px 14px">
+            ${titleEl}
             <span class="state"><span class="dot ${s.dot}"></span>${esc(s.text)}</span>
           </div>
           ${showProg ? `<div class="rowf"><div class="bar grow"><i style="width:${clamp(prog, 0, 100)}%"></i></div><span class="small" style="font-variant-numeric:tabular-nums">${prog}%</span></div>` : ''}
@@ -1461,12 +1751,12 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
             ${time ? `<span>${ic('mdi:timer-outline')}<b>${esc(time.text)}</b></span>` : ''}
           </div>
         </div>
-        <div class="rowf">
+        <div class="rowf" style="gap:4px">
           ${this._bell()}
           <button class="ibtn" data-a="svc" data-v="locate" aria-label="${this._t('Locate robot')}" title="${this._t('Locate')}">${ic('mdi:map-marker-radius-outline')}</button>
           <button class="ibtn" data-a="svc" data-v="return_to_base" aria-label="${this._t('Send to dock')}" title="${this._t('Send to dock')}">${ic('mdi:home-import-outline')}</button>
           <button class="ibtn" data-a="svc" data-v="stop" aria-label="${this._t('Stop')}" title="${this._t('Stop')}">${ic('mdi:stop')}</button>
-          ${this._runButton('btn pri', 'style="min-width:150px;margin-left:6px"')}
+          ${this._runButton('btn pri', 'style="min-width:132px;margin-left:4px"')}
         </div>
       </div>`;
     }
@@ -1621,7 +1911,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       return acts.length ? `${stopWash}<div class="grid3">${acts.join('')}</div>` : stopWash;
     }
 
-    _dockBlock(phone) {
+    _dockBlock(phone, inSheet = false) {
       const a = this._a;
       const prog = a.drying ? num(a.drying_progress) : null;
       return `<div class="stack" style="gap:14px">
@@ -1630,7 +1920,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         ${prog !== null ? `<div class="bar"><i style="width:${clamp(prog, 0, 100)}%"></i></div>` : ''}
         ${this._levels()}
         ${this._dockActions()}
-        ${phone ? `<button class="btn" data-a="svc" data-v="return_to_base">${ic('mdi:home-import-outline')}${this._t('Send robot to dock')}</button>` : ''}
+        ${phone && !inSheet ? `<button class="btn" data-a="svc" data-v="return_to_base">${ic('mdi:home-import-outline')}${this._t('Send robot to dock')}</button>` : ''}
       </div>`;
     }
 
@@ -1771,7 +2061,22 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       }
       if (p === 'menu') {
         return `<button class="scrim" data-a="closepop" aria-label="${this._t('Close menu')}"></button>
-          <div class="popover menu" role="menu" style="top:70px">${this._views().filter(([id]) => id !== 'clean').map(([id, l, i]) => `<button role="menuitem" data-a="view" data-v="${id}">${ic(i)}${l}${id === 'care' && this._notes().length ? `<span class="badge" style="position:static;margin-left:auto">${this._notes().length}</span>` : ''}</button>`).join('')}</div>`;
+          <div class="popover menu" role="menu">${this._views().filter(([id]) => id !== 'clean').map(([id, l, i]) => `<button role="menuitem" data-a="view" data-v="${id}">${ic(i)}${l}${id === 'care' && this._notes().length ? `<span class="badge" style="position:static;margin-left:auto">${this._notes().length}</span>` : ''}</button>`).join('')}</div>`;
+      }
+      if (p === 'vac') {
+        return `<button class="scrim" data-a="closepop" aria-label="${this._t('Close menu')}"></button>
+          <section class="popover" role="dialog" aria-label="${this._t('Vacuums')}">
+            <div class="between" style="padding:10px 16px 6px"><span class="h">${this._t('Vacuums')}</span></div>
+            <div class="vlist">${this._vacuums.map((vac, i) => {
+              const s = this._vacSummary(vac);
+              const on = i === this._activeIdx;
+              return `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-a="vac" data-v="${i}">
+                <span class="dot ${s.dot}"></span>
+                <span class="grow" style="min-width:0"><b class="ell" style="display:block;font-size:15px;font-weight:500">${esc(s.title)}</b><span class="xs muted ell" style="display:block">${esc(s.stateText)}${s.battery !== null ? ` · ${s.battery}%` : ''}</span></span>
+                ${on ? ic('mdi:check', 'class="chk"') : ''}
+              </button>`;
+            }).join('')}</div>
+          </section>`;
       }
       const notes = this._notes();
       const all = this._notes(true);
@@ -1793,15 +2098,21 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const s = this._status();
       const bat = this._battery();
       const nav = this._haNav('fab');
-      return `${nav}<div class="spill"><span class="dot ${s.dot}"></span><div class="grow">
+      const area = s.running || s.paused ? this._measure('cleaned_area', 'cleaned_area', 'm²') : null;
+      const multi = (this._vacuums?.length || 0) > 1;
+      const inner = `<span class="dot ${s.dot}"></span><div class="grow" style="min-width:0">
           <div class="ell" style="font-size:14px;font-weight:500">${esc(s.text)}</div>
-          <div class="ell xs muted">${esc(this._title())}${bat.v !== null ? ` · ${bat.v}%` : ''}${s.running || s.paused ? (this._measure('cleaned_area', 'cleaned_area', 'm²') ? ` · ${esc(this._measure('cleaned_area', 'cleaned_area', 'm²').text)}` : '') : ''}</div></div></div>
+          <div class="ell xs muted">${esc(this._title())}${bat.v !== null ? ` · ${bat.v}%` : ''}${area ? ` · ${esc(area.text)}` : ''}</div></div>${multi ? ic('mdi:chevron-down', 'style="--mdc-icon-size:18px;color:var(--dv-text2)"') : ''}`;
+      const pill = multi
+        ? `<button class="spill ${this._ui.pop === 'vac' ? 'on' : ''}" data-a="pop" data-v="vac" aria-label="${this._t('Switch vacuum')}">${inner}</button>`
+        : `<div class="spill">${inner}</div>`;
+      return `${nav}${pill}
         ${this._bell('fab')}
         <button class="fab ${this._ui.pop === 'menu' ? 'on' : ''}" data-a="pop" data-v="menu" aria-label="${this._t('More')}">${ic('mdi:dots-vertical')}</button>`;
     }
 
     _toast() {
-      if (this._ui.pop) return '';
+      if (this._ui.pop || this._ui.sheetOpen) return '';
       // Consumable upkeep (cons_*) lives in the bell badge only; the banner is for faults and problems.
       const notes = this._notes().filter((x) => !x.id.startsWith('cons_'));
       if (!notes.length) return '';
@@ -1828,19 +2139,28 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const u = this._ui;
       const dockTab = u.sheetTab === 'dock';
       const dockShort = this._t(this._dockFlags().busy || (this._a.auto_empty_status && !/idle/i.test(this._a.auto_empty_status)) ? 'Busy' : 'Ready');
-      const tabs = `<div class="grab"></div><div class="stabs" role="tablist">
+      const grab = !dockTab
+        ? `<button class="grab-btn" data-a="sheet" data-grab="1" aria-label="${this._t(u.sheetOpen ? 'Done' : 'Adjust')}" aria-expanded="${u.sheetOpen}"><span class="grab"></span></button>`
+        : `<div class="grab-wrap"><span class="grab"></span></div>`;
+      const tabs = `<div class="stabs" role="tablist">
         <button role="tab" class="${!dockTab ? 'on' : ''}" aria-selected="${!dockTab}" data-a="sheettab" data-v="clean">${ic('mdi:robot-vacuum')}${this._t('Clean')}</button>
         <button role="tab" class="${dockTab ? 'on' : ''}" aria-selected="${dockTab}" data-a="sheettab" data-v="dock">${ic('mdi:home-lightning-bolt-outline')}${this._t('Dock')}<span class="xs muted" style="font-weight:400">· ${dockShort}</span></button></div>`;
-      if (dockTab) return tabs + this._dockBlock(true);
+      const bar = !dockTab && u.sheetOpen
+        ? `<div class="sheet-bar"><span class="lbl">${this._t('Cleaning settings')}</span><button class="btn sm ghost" data-a="sheet" style="min-height:32px;padding:0 8px">${ic('mdi:chevron-down')}${this._t('Done')}</button></div>`
+        : '';
+      const head = `<div class="sheet-head">${grab}${tabs}${bar}</div>`;
+      if (dockTab) {
+        return `${head}<div class="sheet-body">${this._dockBlock(true, true)}</div><div class="sheet-foot"><button class="btn" style="width:100%" data-a="svc" data-v="return_to_base">${ic('mdi:home-import-outline')}${this._t('Send robot to dock')}</button></div>`;
+      }
       const body = [this._targets()];
       if (u.target === 'rooms') body.push(this._chips(false));
       else body.push(`<div class="small muted" style="min-height:24px;display:flex;align-items:center;gap:8px">${this._hint().replace(/<button/g, '<button class="link"')}</div>`);
-      if (u.sheetOpen) body.push(`<div class="stack" style="gap:14px">${this._cleaningControls()}</div><button class="btn sm ghost" data-a="sheet" style="align-self:center">${ic('mdi:chevron-down')}${this._t('Done')}</button>`);
+      if (u.sheetOpen) body.push(`<div class="stack" style="gap:14px">${this._cleaningControls()}</div>`);
       else body.push(`<button class="summary" data-a="sheet">${ic('mdi:tune-variant', 'style="color:var(--dv-pt)"')}<span class="grow ell">${esc(this._summary())}</span><span style="font-size:13px;font-weight:500;color:var(--dv-pt)">${this._t('Adjust')}</span></button>`);
-      body.push(`<div class="rowf">${this._runButton('btn pri', 'style="flex:1;min-height:52px;border-radius:var(--dv-pill);font-size:16px"')}
-        <button class="btn sq" style="min-height:52px;width:52px;border-radius:var(--dv-pill)" data-a="svc" data-v="stop" aria-label="${this._t('Stop')}">${ic('mdi:stop')}</button>
-        <button class="btn sq" style="min-height:52px;width:52px;border-radius:var(--dv-pill)" data-a="svc" data-v="return_to_base" aria-label="${this._t('Send to dock')}">${ic('mdi:home-import-outline')}</button></div>`);
-      return tabs + body.join('');
+      const foot = `<div class="sheet-foot"><div class="rowf">${this._runButton('btn pri', 'style="flex:1;min-height:50px;border-radius:var(--dv-pill);font-size:16px"')}
+        <button class="btn sq" style="min-height:50px;width:50px;border-radius:var(--dv-pill)" data-a="svc" data-v="stop" aria-label="${this._t('Stop')}">${ic('mdi:stop')}</button>
+        <button class="btn sq" style="min-height:50px;width:50px;border-radius:var(--dv-pill)" data-a="svc" data-v="return_to_base" aria-label="${this._t('Send to dock')}">${ic('mdi:home-import-outline')}</button></div></div>`;
+      return `${head}<div class="sheet-body" data-keep="sheet">${body.join('')}</div>${foot}`;
     }
 
     _phoneHead() {
@@ -1848,7 +2168,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const cat = this._ui.view === 'settings' ? this._setCat() : null;
       const back = cat ? 'data-a="setcat" data-v=""' : 'data-a="view" data-v="clean"';
       return `<button class="ibtn" ${back} aria-label="${this._t('Back')}">${ic('mdi:arrow-left')}</button><h1 class="h grow ell" style="font-size:18px">${esc(cat ? cat.title : v ? v[1] : '')}</h1>
-        ${this._config.show_menu ? `<button class="ibtn" data-a="nav" data-v="menu" aria-label="${this._t('Open Home Assistant menu')}">${ic('mdi:menu')}</button>` : ''}${this._bell()}`;
+        ${this._vacSwitch('compact')}${this._config.show_menu ? `<button class="ibtn" data-a="nav" data-v="menu" aria-label="${this._t('Open Home Assistant menu')}">${ic('mdi:menu')}</button>` : ''}${this._bell()}`;
     }
 
     /* ---------- full views ---------- */
@@ -1864,7 +2184,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
 
     _viewHead(title, sub) {
       if (this._layout() === 'phone') return '';
-      return `<div class="vh"><div><h1 class="h-xl">${esc(title)}</h1>${sub ? `<div class="small muted" style="margin-top:2px">${esc(sub)}</div>` : ''}</div></div>`;
+      return `<div class="vh"><div><h1 class="h-xl">${esc(title)}</h1>${sub ? `<div class="small muted" style="margin-top:2px">${esc(sub)}</div>` : ''}</div>${this._vacSwitch('inline')}</div>`;
     }
 
     _control(id, labelOverride) {
@@ -1949,8 +2269,8 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         stat('total_cleaned_area', 'total_cleaned_area', 'Total area', 'mdi:texture-box', (v, s) => `${Math.round(Number(v)).toLocaleString()} ${s?.attributes?.unit_of_measurement || 'm²'}`),
         stat('first_cleaning_date', 'first_cleaning_date', 'First cleaning', 'mdi:calendar-start', (v) => { const d = new Date(v); return isNaN(d) ? v : d.toLocaleDateString(); }),
       ].filter(Boolean);
-      const settingIds = this._keysFor(DOCK_KEYS.filter((k) => k !== 'auto_water_refilling' || c.show_auto_water_refilling));
-      const toolIds = this._keysFor(['base_station_cleaning', 'water_tank_draining', 'base_station_self_repair'].filter((k) => k !== 'water_tank_draining' || c.show_water_tank_draining), ['button']);
+      const settingIds = this._keysFor(DOCK_KEYS.filter((k) => k !== 'auto_water_refilling' || this._optFlag('show_auto_water_refilling')));
+      const toolIds = this._keysFor(['base_station_cleaning', 'water_tank_draining', 'base_station_self_repair'].filter((k) => k !== 'water_tank_draining' || this._optFlag('show_water_tank_draining')), ['button']);
 
       const faultHtml = faults.map((n) => `<div class="alert crit" style="cursor:default">${ic(n.icon, 'style="color:var(--dv-errt)"')}<span class="grow"><b style="font-weight:500;display:block">${esc(n.title)}</b><span class="xs muted">${esc(n.desc)}</span></span>${n.action ? `<button class="btn sm" data-a="${n.action.a}" data-e="${n.action.e || ''}">${esc(n.action.label)}</button>` : ''}</div>`).join('');
       const dock = `<section class="panel pad">${this._dockBlock(lay === 'phone')}</section>`;
@@ -1958,7 +2278,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         const color = p.pct <= crit ? 'var(--dv-err)' : p.pct <= warn ? 'var(--dv-warn)' : 'var(--dv-p)';
         const tcol = p.pct <= crit ? 'var(--dv-errt)' : p.pct <= warn ? 'var(--dv-warnt)' : 'var(--dv-text2)';
         return `<div class="part"><div class="ring" style="background:conic-gradient(${color} ${p.pct}%, var(--dv-div) 0)" role="img" aria-label="${esc(p.name)} ${p.pct}%"><span>${p.pct}%</span></div>
-          <div class="grow"><div class="rowf" style="gap:6px">${ic(p.icon, 'style="--mdc-icon-size:16px;color:var(--dv-text2)"')}<b class="ell" style="font-weight:500;font-size:14px">${esc(p.name)}</b></div>
+          <div class="grow" style="min-width:0"><div class="rowf" style="gap:6px">${ic(p.icon, 'style="--mdc-icon-size:16px;color:var(--dv-text2)"')}<b class="part-name">${esc(p.name)}</b></div>
           <div class="xs" style="margin-top:2px;color:${tcol}">${p.timeLeft !== null ? this._t('{n} {unit} left', { n: p.timeLeft, unit: esc(p.unit) }) : '&nbsp;'}</div></div>
           <button class="btn sm" data-a="reset" data-v="${p.key}" aria-label="${this._t('Reset {name}', { name: esc(p.name) })}">${this._t('Reset')}</button></div>`;
       }).join('') || `<span class="muted small">${this._t('No consumable data reported.')}</span>`}</div></section>`;
@@ -1978,11 +2298,11 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const c = this._config;
       const all = Object.entries(this._map).filter(([k]) => !k.includes('.room_'));
       const used = new Set();
-      const ids = (keys, domains) => this._keysFor(keys.filter((k) => k !== 'auto_water_refilling' || c.show_auto_water_refilling), domains);
+      const ids = (keys, domains) => this._keysFor(keys.filter((k) => k !== 'auto_water_refilling' || this._optFlag('show_auto_water_refilling')), domains);
       const cats = SETTINGS.map(([id, title, icon, desc, secs]) => {
         let sections = secs.map(([t, keys]) => ({ title: t && this._t(t), ids: ids(keys) }));
         if (id === 'maint') {
-          const btns = all.filter(([k]) => k.startsWith('button.') && !HIDDEN_BTN.test(k) && (k !== 'button.water_tank_draining' || c.show_water_tank_draining)).map(([, e]) => e);
+          const btns = all.filter(([k]) => k.startsWith('button.') && !HIDDEN_BTN.test(k) && (k !== 'button.water_tank_draining' || this._optFlag('show_water_tank_draining'))).map(([, e]) => e);
           sections = MAINT.map(([t, keys]) => ({ title: this._t(t), ids: ids(keys, ['button']).filter((e) => btns.includes(e)) }));
           const taken = new Set(sections.flatMap((x) => x.ids));
           sections.push({ title: this._t('More'), ids: btns.filter((e) => !taken.has(e)) });
@@ -1995,7 +2315,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const other = all.filter(([k, e]) => {
         const [d, key] = k.split('.');
         return ['switch', 'select', 'number', 'time'].includes(d) && !used.has(e) && !skip.has(key)
-          && (key !== 'auto_water_refilling' || c.show_auto_water_refilling);
+          && (key !== 'auto_water_refilling' || this._optFlag('show_auto_water_refilling'));
       }).map(([, e]) => e);
       cats.find((x) => x.id === 'system').sections.push({ title: this._t('More'), ids: other });
       const roomKeys = Object.keys(this._map).filter((k) => /^(switch|select|number|time)\.room_\d+_/.test(k));
@@ -2074,7 +2394,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         known yet. No attribute says which runs have one, and asked for a missing one the integration
         sends the normal map back, so each run is checked once, the first time it is shown. */
     _cleanMapUrl(url) {
-      const run = url.replace(/([?&])token=[^&]*&?/, '$1'); // the camera token rotates; the run doesn't
+      const run = `${this._activeEntity}:${url.replace(/([?&])token=[^&]*&?/, '$1')}`; // the camera token rotates; the run doesn't
       if (!(run in this._cleanMaps)) this._checkCleanMap(run, url);
       return this._cleanMaps[run] === true ? `${url}&cleaning=1` : null;
     }
@@ -2111,17 +2431,21 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const thumb = clean ? `<button class="cmap" data-a="pop" data-v="cleanmap" aria-label="${this._t('Show cleaned areas')}" title="${this._t('Show cleaned areas')}"><img src="${esc(url(clean))}" alt=""></button>` : '';
       return `${this._viewHead(this._t('History'), this._t(items.length === 1 ? '{n} recent run' : '{n} recent runs', { n: items.length }))}
         <div class="hist"><section class="panel hlist" data-keep="hist">${list}</section>
-          <section class="panel pad stack" style="min-height:0">
+          <section class="panel pad stack" style="min-height:0;overflow:auto">
             <div class="between"><div><h2 class="h">${esc(sel.title)}</h2><div class="small muted">${esc(sel.when)}</div></div><span class="small" style="color:${/complete/i.test(sel.status) ? 'var(--dv-ok)' : 'var(--dv-warnt)'}">${esc(sel.status)}</span></div>
-            <div class="himg" style="flex:1 1 auto"><img src="${esc(url(sel.url))}" alt="${this._t('Map of the {title} run', { title: esc(sel.title) })}" loading="lazy">${thumb}</div>
+            <div class="himg"><img src="${esc(url(sel.url))}" alt="${this._t('Map of the {title} run', { title: esc(sel.title) })}" loading="lazy">${thumb}</div>
             ${obs.length ? `<div class="stack-s"><span class="lbl">${this._t('Obstacle photos')}</span><div class="obs">${obs.slice(0, 8).map(([k, u]) => `<figure><img src="${esc(url(u))}" alt="${esc(k)}" loading="lazy"><figcaption class="muted">${esc(k.replace(/^\d+:\s*/, '').replace(/%(\d+)/, '$1%'))}</figcaption></figure>`).join('')}</div></div>` : ''}
           </section></div>`;
     }
 
     _remoteView() {
       const sp = this._ui.speed;
-      return `<div class="stack" style="gap:18px">
-        <div><h1 class="h-xl">${this._t('Remote control')}</h1><div class="small muted" style="margin-top:4px">${this._t('Press and hold to drive. Obstacle sensors stay on.')}</div></div>
+      const lay = this._layout();
+      const head = lay === 'phone'
+        ? `<div class="small muted">${this._t('Press and hold to drive. Obstacle sensors stay on.')}</div>`
+        : `<div class="stack-s"><div class="between" style="flex-wrap:wrap"><h1 class="h-xl">${this._t('Remote control')}</h1>${this._vacSwitch('inline')}</div><div class="small muted">${this._t('Press and hold to drive. Obstacle sensors stay on.')}</div></div>`;
+      return `<div class="stack" style="gap:${lay === 'phone' ? '14' : '18'}px">
+        ${head}
         <div class="dpad" role="group" aria-label="${this._t('Direction pad')}">
           <button style="top:10px;left:calc(50% - var(--b) / 2)" data-hold="fwd" aria-label="${this._t('Forward')}">${ic('mdi:arrow-up-bold')}</button>
           <button style="bottom:10px;left:calc(50% - var(--b) / 2)" data-hold="back" aria-label="${this._t('Backward')}">${ic('mdi:arrow-down-bold')}</button>
@@ -2144,7 +2468,8 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const u = this._ui;
       if (['optsel', 'num', 'time'].includes(a)) return; // handled on change
       switch (a) {
-        case 'view': u.view = v === 'dock' ? 'care' : v; u.pop = null; if (u.view === 'settings') u.setcat = null; break;
+        case 'view': u.view = v === 'dock' ? 'care' : v; u.pop = null; this._popAnchor = null; if (u.view === 'settings') u.setcat = null; break;
+        case 'vac': this._selectVacuum(Number(v)); return;
         case 'setcat': {
           u.setcat = v || null;
           const vw = this.shadowRoot.querySelector('[data-r="view"]');
@@ -2161,22 +2486,35 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
         case 'passes': u.passes = Number(v); break;
         case 'clearsel': u.zone = null; u.spot = null; break;
         case 'sheettab': u.sheetTab = v; break;
-        case 'sheet': u.sheetOpen = !u.sheetOpen; break;
+        case 'sheet':
+          if (this._suppressGrabClick) { this._suppressGrabClick = false; return; }
+          u.sheetOpen = !u.sheetOpen;
+          break;
         case 'nav':
           if (v === 'back') history.back();
           else if (v === 'menu') this.dispatchEvent(new CustomEvent('hass-toggle-menu', { bubbles: true, composed: true }));
           break;
-        case 'pop': u.pop = u.pop === v ? null : v; break;
-        case 'closepop': u.pop = null; break;
+        case 'pop':
+          if (u.pop === v) { u.pop = null; this._popAnchor = null; }
+          else { u.pop = v; this._popAnchor = el; }
+          break;
+        case 'closepop': u.pop = null; this._popAnchor = null; break;
         case 'hist':
           u.hist = Number(v);
           for (const run in this._cleanMaps) if (this._cleanMaps[run] === 'failed') delete this._cleanMaps[run];
           break;
         case 'speed': u.speed = v; break;
-        case 'snooze': this._snooze[v] = Date.now() + 24 * 3600 * 1000; this._saveSnooze(); break;
-        case 'unsnooze': this._snooze = {}; this._saveSnooze(); break;
+        case 'snooze': this._snooze[`${this._activeEntity}:${v}`] = Date.now() + 24 * 3600 * 1000; this._saveSnooze(); break;
+        case 'unsnooze': {
+          const pre = `${this._activeEntity}:`;
+          for (const k of Object.keys(this._snooze)) {
+            if (k.startsWith(pre) || !k.includes(':')) delete this._snooze[k];
+          }
+          this._saveSnooze();
+          break;
+        }
         case 'run': this._run(); break;
-        case 'svc': this._call('vacuum', v, { entity_id: this._config.entity }); break;
+        case 'svc': this._call('vacuum', v, { entity_id: this._activeEntity }); break;
         case 'opt': this._call('select', 'select_option', { entity_id: e, option: v }); break;
         case 'toggle': this._call('switch', 'toggle', { entity_id: e }); break;
         case 'press':
@@ -2193,12 +2531,62 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
       const el = ev.target.closest('[data-a]');
       if (!el) return;
       const { a, e } = el.dataset;
-      if (a === 'optsel') this._call('select', 'select_option', { entity_id: e, option: el.value });
+      if (a === 'optsel') {
+        if (e && e === this._id('select', 'selected_map')) {
+          this._ui.sel = [];
+          this._ui.zone = null;
+          this._ui.spot = null;
+          this._schedule();
+        }
+        this._call('select', 'select_option', { entity_id: e, option: el.value });
+      }
       else if (a === 'num') this._call('number', 'set_value', { entity_id: e, value: Number(el.value) });
       else if (a === 'time') this._call('time', 'set_value', { entity_id: e, time: `${el.value}:00` });
     }
 
+    _onInput(ev) {
+      const el = ev.target.closest('input[type="range"][data-a="num"]');
+      if (!el) return;
+      const e = el.dataset.e;
+      const s = this._hass?.states[e];
+      if (!s) return;
+      if (el.classList.contains('wet')) {
+        const min = Number(s.attributes.min ?? 1), max = Number(s.attributes.max ?? 32);
+        const v = Number(el.value);
+        const std = min === 1 && max === 32;
+        const tops = std ? WET_TOPS : [min + Math.ceil((max - min + 1) / 3) - 1, min + Math.ceil(2 * (max - min + 1) / 3) - 1];
+        const band = v <= tops[0] ? 0 : v <= tops[1] ? 1 : 2;
+        const name = this._t(WET_NAMES[band]);
+        const wrap = el.closest('.stack-s');
+        const lbl = wrap?.querySelector('.between .small.muted');
+        if (lbl) lbl.textContent = `${name} · ${v}`;
+        wrap?.querySelectorAll('.thirds span').forEach((sp, i) => sp.classList.toggle('on', i === band));
+        el.setAttribute('aria-valuetext', name);
+      } else {
+        const span = el.closest('.range')?.querySelector('span');
+        if (span) span.textContent = this._numLabel(el.value, s.attributes.unit_of_measurement || '');
+      }
+    }
+
+    _onKey(ev) {
+      if (ev.key !== 'Escape') return;
+      if (this._ui.pop) {
+        this._ui.pop = null;
+        this._popAnchor = null;
+        this._schedule();
+      } else if (this._layout() === 'phone' && this._ui.sheetOpen) {
+        this._ui.sheetOpen = false;
+        this._schedule();
+      }
+    }
+
     _onDown(ev) {
+      const grab = ev.target.closest('[data-grab]');
+      if (grab) {
+        this._grab = { id: ev.pointerId, y: ev.clientY, swiped: false };
+        try { grab.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+        return;
+      }
       const hold = ev.target.closest('[data-hold]');
       if (hold) {
         ev.preventDefault();
@@ -2244,6 +2632,21 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     }
 
     _onMove(ev) {
+      if (this._grab && ev.pointerId === this._grab.id) {
+        const dy = ev.clientY - this._grab.y;
+        if (!this._grab.swiped && Math.abs(dy) > 28) {
+          this._grab.swiped = true;
+          const wantOpen = dy < 0;
+          this._suppressGrabClick = true;
+          clearTimeout(this._grabT);
+          this._grabT = setTimeout(() => { this._suppressGrabClick = false; }, 400);
+          if (this._ui.sheetOpen !== wantOpen) {
+            this._ui.sheetOpen = wantOpen;
+            this._schedule();
+          }
+        }
+        return;
+      }
       if (this._pts.has(ev.pointerId)) {
         this._pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
         const pi = this._pinch;
@@ -2287,6 +2690,11 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     }
 
     _onUp(ev) {
+      if (this._grab && ev.pointerId === this._grab.id && ev.type !== 'pointerleave') {
+        if (this._grab.swiped) this._suppressGrabClick = true;
+        this._grab = null;
+        return;
+      }
       if (this._hold && (ev.type !== 'pointerleave' || ev.target.closest?.('[data-hold]'))) this._stopHold();
       if (ev.type !== 'pointerleave' && this._pts.delete(ev.pointerId) && this._pinch && this._pts.size < 2) this._pinch = null;
       // The browser took the touch to scroll the page: that was not a tap on the map.
@@ -2320,7 +2728,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     }
 
     _move(rotation, velocity) {
-      return this._call('dreame_vacuum', 'vacuum_remote_control_move_step', { entity_id: this._config.entity, rotation, velocity }, true);
+      return this._call('dreame_vacuum', 'vacuum_remote_control_move_step', { entity_id: this._activeEntity, rotation, velocity }, true);
     }
 
     _startHold(btn) {
@@ -2358,7 +2766,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     _run() {
       const s = this._status();
       const u = this._ui;
-      const ent = this._config.entity;
+      const ent = this._activeEntity;
       if (s.running) return this._call('vacuum', 'pause', { entity_id: ent });
       if (s.paused) return this._call('vacuum', 'start', { entity_id: ent });
       if (u.target === 'rooms' && u.sel.length) {
@@ -2382,7 +2790,7 @@ input.time{font:inherit;font-size:14px;color:var(--dv-text);background:var(--dv-
     _reset(key) {
       const btn = this._id('button', `reset_${RESET_NAME[key] || key}`) || this._id('button', `reset_${key}`);
       if (btn) return this._call('button', 'press', { entity_id: btn });
-      return this._call('dreame_vacuum', 'vacuum_reset_consumable', { entity_id: this._config.entity, consumable: RESET_NAME[key] || key });
+      return this._call('dreame_vacuum', 'vacuum_reset_consumable', { entity_id: this._activeEntity, consumable: RESET_NAME[key] || key });
     }
 
     async _call(domain, service, data, quiet = false) {

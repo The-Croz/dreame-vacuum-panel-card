@@ -81,6 +81,8 @@ The screenshots use a made-up floor plan. To retake them, see [`tools/screenshot
 - **History.** Recent cleaning runs with their maps, plus obstacle photos. When the integration
   also has a run's cleaned and uncleaned areas map, it shows as a thumbnail you can tap to open.
 - **Remote control.** A direction pad you press and hold to drive the robot, with three speeds.
+- **Multiple vacuums.** Switch between two or more Dreame robots in the same card, from every
+  layout and view. Each robot keeps its own map, rooms, dock, care alerts, settings and history.
 - **Full screen and kiosk friendly.** In a panel view the card pins itself to the visible screen
   and stops the page from scrolling. Optional back and menu buttons appear in every layout.
 - **Blends in.** The card uses your theme's colors, corner radius and font, and works in light
@@ -146,6 +148,7 @@ More examples are in [`examples/`](examples).
 | Option | Default | Description |
 | --- | --- | --- |
 | `entity` | **required** | Your Dreame `vacuum.*` entity. |
+| `vacuums` | — | Optional list of additional Dreame vacuums to switch between in the same card. Accepts entity IDs (e.g. `vacuum.upstairs`) or objects with `entity`, `title`, `map_entity`, `entities`, `show_water_tank_draining` and `show_auto_water_refilling`. |
 | `map_entity` | auto | The map camera. Found automatically (`camera.<name>_map`). |
 | `title` | device name | Name shown at the top of the card. |
 | `layout` | `auto` | `auto`, `desktop`, `tablet` or `phone`. `auto` picks a layout from the card's width. |
