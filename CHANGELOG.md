@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **German translation.** Added German (`de`) translations for the card UI and visual editor,
+  selectable via the `language` option or automatically from your Home Assistant profile language.
+
 ## 0.6.0
 
 - **Multiple vacuums.** Switch between two or more Dreame robots in the same card via the new
