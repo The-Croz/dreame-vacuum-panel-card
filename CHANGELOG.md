@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.1
 
 - **German translation.** Added German (`de`) translations for the card UI and visual editor,
-  selectable via the `language` option or automatically from your Home Assistant profile language.
+  selectable via the `language` option or automatically from your Home Assistant profile language
+  ([#18](https://github.com/The-Croz/dreame-vacuum-panel-card/pull/18)).
 
 ## 0.6.0
 
